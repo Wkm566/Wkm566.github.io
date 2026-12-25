@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>凌水红色团学实践</title>
+<style>
+  :root{
+    --red-deep:#7a1010;
+    --red:#a31515;
+    --red-bright:#c62828;
+    --gold:#d9a75a;
+    --gold-light:#f0d9b5;
+    --ink:#2b2523;
+    --ink-soft:#6b5f58;
+    --bg:#faf7f2;
+    --bg-card:#ffffff;
+    --line:#e8dfd4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.8;
+  }
+  h1,h2,h3,.serif{font-family:"Noto Serif SC","Songti SC","SimSun",serif;}
+
+  /* ---------- 导航 ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:linear-gradient(90deg,var(--red-deep),var(--red));
+    box-shadow:0 2px 12px rgba(122,16,16,.35);
+  }
+  .nav-inner{
+    max-width:1200px;margin:0 auto;padding:0 24px;
+    display:flex;align-items:center;justify-content:space-between;height:60px;
+  }
+  .nav-logo{color:#fff;font-size:19px;font-weight:700;letter-spacing:2px;display:flex;align-items:center;gap:10px;}
+  .nav-logo .star{color:var(--gold);font-size:20px;}
+  .nav-links{display:flex;gap:6px;}
+  .nav-links a{
+    color:rgba(255,255,255,.92);text-decoration:none;font-size:14.5px;
+    padding:6px 13px;border-radius:4px;transition:.25s;letter-spacing:.5px;
+  }
+  .nav-links a:hover{background:rgba(255,255,255,.16);color:#fff;}
+  .nav-toggle{display:none;background:none;border:0;color:#fff;font-size:22px;cursor:pointer;}
+
+  /* ---------- Hero ---------- */
+  header.hero{
+    position:relative;
+    background:
+      radial-gradient(ellipse at 50% -20%, rgba(255,200,120,.28), transparent 55%),
+      linear-gradient(160deg,#5c0a0a 0%,var(--red-deep) 45%,var(--red) 100%);
+    color:#fff;
+    padding:150px 24px 110px;
+    text-align:center;
+    overflow:hidden;
+  }
+  header.hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:
+      radial-gradient(circle at 12% 30%, rgba(255,190,110,.13) 0, transparent 26%),
+      radial-gradient(circle at 88% 70%, rgba(255,190,110,.10) 0, transparent 30%);
+    pointer-events:none;
+  }
+  .hero-star{
+    width:64px;height:64px;margin:0 auto 26px;position:relative;z-index:1;
+    color:var(--gold);filter:drop-shadow(0 0 22px rgba(217,167,90,.55));
+    animation:starGlow 3.2s ease-in-out infinite;
+  }
+  @keyframes starGlow{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.08);opacity:1}}
+  .hero-kicker{
+    position:relative;z-index:1;
+    display:inline-block;font-size:14px;letter-spacing:6px;
+    color:var(--gold-light);border:1px solid rgba(217,167,90,.55);
+    padding:5px 22px;border-radius:999px;margin-bottom:22px;
+  }
+  header.hero h1{
+    position:relative;z-index:1;
+    font-size:56px;letter-spacing:10px;font-weight:900;
+    text-shadow:0 4px 24px rgba(0,0,0,.4);margin-bottom:18px;
+  }
+  .hero-sub{
+    position:relative;z-index:1;
+    font-size:19px;color:rgba(255,255,255,.92);letter-spacing:3px;margin-bottom:14px;
+  }
+  .hero-desc{
+    position:relative;z-index:1;
+    max-width:760px;margin:0 auto 40px;font-size:15px;color:rgba(255,240,220,.78);
+  }
+  .hero-route{
+    position:relative;z-index:1;
+    display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
+  }
+  .hero-route .node{
+    background:rgba(255,255,255,.10);border:1px solid rgba(217,167,90,.5);
+    padding:10px 22px;border-radius:8px;font-size:15px;letter-spacing:1px;color:#ffedd0;
+    backdrop-filter:blur(2px);
+  }
+  .hero-route .arrow{color:var(--gold);font-size:18px;}
+
+  /* 统计条 */
+  .stats-band{
+    background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 6px 18px rgba(90,60,40,.06);
+  }
+  .stats-inner{
+    max-width:1100px;margin:0 auto;padding:26px 24px;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:18px;
+  }
+  .stat{text-align:center;padding:6px 8px;border-right:1px dashed var(--line);}
+  .stat:last-child{border-right:none;}
+  .stat .num{font-size:34px;font-weight:900;color:var(--red);font-family:"Noto Serif SC",serif;}
+  .stat .num small{font-size:16px;font-weight:600;}
+  .stat .lab{font-size:13.5px;color:var(--ink-soft);letter-spacing:1px;margin-top:2px;}
+
+  /* ---------- 通用区块 ---------- */
+  section{padding:90px 24px;}
+  .wrap{max-width:1160px;margin:0 auto;}
+  .sec-head{text-align:center;margin-bottom:56px;}
+  .sec-no{
+    font-family:"Noto Serif SC",serif;font-size:14px;color:var(--gold);
+    letter-spacing:5px;margin-bottom:10px;font-weight:700;
+  }
+  .sec-head h2{
+    font-size:36px;font-weight:900;color:var(--red-deep);letter-spacing:4px;
+    display:flex;align-items:center;justify-content:center;gap:18px;
+  }
+  .sec-head h2::before,.sec-head h2::after{
+    content:"";height:2px;width:70px;
+    background:linear-gradient(90deg,transparent,var(--gold));
+  }
+  .sec-head h2::after{background:linear-gradient(90deg,var(--gold),transparent);}
+  .sec-head p{max-width:820px;margin:16px auto 0;color:var(--ink-soft);font-size:15.5px;}
+  .tag{
+    display:inline-block;background:rgba(163,21,21,.08);color:var(--red);
+    border:1px solid rgba(163,21,21,.25);border-radius:999px;
+    font-size:12.5px;padding:2px 12px;margin-right:8px;letter-spacing:1px;
+  }
+
+  /* 主题区 */
+  .theme-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:stretch;}
+  .theme-card{
+    background:var(--bg-card);border:1px solid var(--line);border-radius:14px;
+    padding:38px 36px;position:relative;overflow:hidden;
+    box-shadow:0 8px 26px rgba(90,60,40,.07);
+  }
+  .theme-card::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:5px;
+    background:linear-gradient(180deg,var(--red),var(--gold));
+  }
+  .theme-card h3{font-size:22px;color:var(--red-deep);margin-bottom:12px;letter-spacing:2px;}
+  .theme-card p{font-size:15px;color:var(--ink-soft);margin-bottom:10px;}
+  .thread-box{
+    background:linear-gradient(150deg,#7a1010,#a31515);color:#fff;
+    border-radius:14px;padding:34px 32px;display:flex;flex-direction:column;gap:24px;
+    box-shadow:0 10px 30px rgba(122,16,16,.28);
+  }
+  .thread{border-left:3px solid var(--gold);padding-left:18px;}
+  .thread b{display:block;font-size:17px;letter-spacing:2px;color:var(--gold-light);margin-bottom:6px;}
+  .thread span{font-size:14.5px;color:rgba(255,255,255,.88);}
+
+  /* 点位卡片 */
+  .sites-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .site-card{
+    background:var(--bg-card);border-radius:14px;border:1px solid var(--line);
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:.3s;box-shadow:0 6px 20px rgba(90,60,40,.06);
+  }
+  .site-card:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(122,16,16,.16);border-color:rgba(163,21,21,.35);}
+  .site-banner{
+    height:120px;position:relative;display:flex;align-items:center;justify-content:center;
+  }
+  .site-banner .icon{font-size:44px;filter:drop-shadow(0 3px 8px rgba(0,0,0,.3));}
+  .site-banner .badge{
+    position:absolute;top:12px;left:12px;background:rgba(0,0,0,.42);color:#ffe9c4;
+    font-size:12px;padding:2px 11px;border-radius:999px;letter-spacing:1px;backdrop-filter:blur(3px);
+  }
+  .b1{background:linear-gradient(140deg,#5c0a0a,#8f1414 55%,#b32020);}
+  .b2{background:linear-gradient(140deg,#703b12,#9c5a1d 60%,#c98a3a);}
+  .b3{background:linear-gradient(140deg,#3f2a6e,#6a3fa0 60%,#8f5fc4);}
+  .b4{background:linear-gradient(140deg,#0f4c3a,#1b6f52 60%,#2c9070);}
+  .site-body{padding:24px 24px 26px;flex:1;display:flex;flex-direction:column;}
+  .site-body h3{font-size:19px;color:var(--red-deep);letter-spacing:1px;margin-bottom:10px;}
+  .site-body p{font-size:14px;color:var(--ink-soft);flex:1;}
+  .site-link{margin-top:16px;font-size:13px;color:var(--red);letter-spacing:1px;font-weight:700;}
+  .ext-note{
+    margin-top:30px;background:rgba(217,167,90,.13);border:1px dashed rgba(180,130,60,.45);
+    border-radius:12px;padding:20px 26px;font-size:14px;color:var(--ink-soft);
+  }
+  .ext-note b{color:var(--red-deep);}
+
+  /* 时间线（实践过程） */
+  .timeline{position:relative;max-width:900px;margin:0 auto;padding-left:34px;}
+  .timeline::before{
+    content:"";position:absolute;left:9px;top:8px;bottom:8px;width:3px;border-radius:3px;
+    background:linear-gradient(180deg,var(--red),var(--gold));
+  }
+  .tl-item{position:relative;padding:0 0 44px 30px;}
+  .tl-item::before{
+    content:"";position:absolute;left:-34px;top:6px;width:21px;height:21px;border-radius:50%;
+    background:#fff;border:5px solid var(--red-bright);box-shadow:0 0 0 5px rgba(198,40,40,.15);
+  }
+  .tl-item h3{
+    font-size:21px;color:var(--red-deep);letter-spacing:1px;margin-bottom:4px;
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  }
+  .tl-item .tl-phase{
+    font-size:12px;font-weight:700;letter-spacing:2px;color:#fff;background:var(--red-bright);
+    padding:2px 12px;border-radius:4px;font-family:"Noto Sans SC",sans-serif;
+  }
+  .tl-item .tl-sub{font-size:13.5px;color:var(--gold);letter-spacing:2px;margin-bottom:12px;font-weight:700;}
+  .tl-item ul{list-style:none;}
+  .tl-item li{
+    font-size:14.5px;color:var(--ink-soft);padding:5px 0 5px 20px;position:relative;
+  }
+  .tl-item li::before{
+    content:"";position:absolute;left:2px;top:15px;width:7px;height:7px;border-radius:50%;
+    background:var(--gold);
+  }
+  .tl-item li b{color:var(--red);font-weight:700;}
+  .tl-photo{
+    margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:10px;
+    padding:14px 20px;font-size:13.5px;color:var(--ink-soft);
+    box-shadow:0 4px 14px rgba(90,60,40,.06);
+  }
+  .tl-photo b{color:var(--red-deep);}
+
+  /* 青少年重点区 */
+  #youth{background:linear-gradient(180deg,#fdf6ec,#faf7f2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .youth-banner{
+    background:linear-gradient(120deg,#6e0d0d,#a31515 60%,#b94220);color:#fff;border-radius:16px;
+    padding:36px 40px;margin-bottom:44px;position:relative;overflow:hidden;
+    box-shadow:0 12px 34px rgba(122,16,16,.25);
+  }
+  .youth-banner::after{
+    content:"★";position:absolute;right:26px;bottom:-34px;font-size:150px;
+    color:rgba(255,215,140,.14);
+  }
+  .youth-banner h3{font-size:26px;letter-spacing:3px;margin-bottom:10px;position:relative;z-index:1;}
+  .youth-banner p{font-size:15px;color:rgba(255,240,220,.9);max-width:880px;position:relative;z-index:1;}
+  .youth-cols{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-bottom:40px;}
+  .youth-card{
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px 30px;
+    box-shadow:0 6px 20px rgba(90,60,40,.06);
+  }
+  .youth-card h4{
+    font-size:19px;color:var(--red-deep);letter-spacing:2px;margin-bottom:14px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .youth-card h4 .dot{width:10px;height:10px;background:var(--gold);border-radius:2px;transform:rotate(45deg);}
+  .youth-card p{font-size:14.5px;color:var(--ink-soft);margin-bottom:8px;}
+  .youth-card .hl{color:var(--red);font-weight:700;}
+  .youth-story{
+    background:#fff;border-radius:14px;border:1px solid var(--line);
+    padding:26px 30px;margin-bottom:18px;box-shadow:0 6px 20px rgba(90,60,40,.06);
+  }
+  .youth-story h5{font-size:16px;color:var(--red-deep);letter-spacing:1px;margin-bottom:8px;}
+  .youth-story p{font-size:14px;color:var(--ink-soft);}
+  /* 问卷数据 */
+  .survey-box{
+    background:#fff;border:1px solid var(--line);border-radius:14px;padding:34px 36px;
+    box-shadow:0 6px 20px rgba(90,60,40,.06);margin-bottom:8px;
+  }
+  .survey-box h4{font-size:19px;color:var(--red-deep);letter-spacing:2px;margin-bottom:6px;}
+  .survey-box .s-desc{font-size:14px;color:var(--ink-soft);margin-bottom:24px;}
+  .bar-row{margin-bottom:18px;}
+  .bar-row:last-child{margin-bottom:0;}
+  .bar-label{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;}
+  .bar-label b{color:var(--red);}
+  .bar-track{height:12px;background:#f0e9de;border-radius:999px;overflow:hidden;}
+  .bar-fill{
+    height:100%;border-radius:999px;
+    background:linear-gradient(90deg,var(--red-deep),var(--red-bright));
+    width:0;transition:width 1.4s cubic-bezier(.25,.8,.3,1);
+  }
+  .bar-fill.gold{background:linear-gradient(90deg,#9c6a1d,var(--gold));}
+
+  /* 发现与对策 */
+  .find-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-bottom:50px;}
+  .find-card{
+    background:#fff;border-top:5px solid var(--red-bright);border:1px solid var(--line);border-top:5px solid var(--red-bright);
+    border-radius:12px;padding:28px 26px;box-shadow:0 6px 20px rgba(90,60,40,.06);
+  }
+  .find-card .f-no{font-family:"Noto Serif SC",serif;font-size:30px;color:rgba(163,21,21,.22);font-weight:900;line-height:1;}
+  .find-card h4{font-size:17.5px;color:var(--red-deep);margin:10px 0 10px;letter-spacing:1px;}
+  .find-card p{font-size:14px;color:var(--ink-soft);}
+  .plan-box{
+    background:linear-gradient(140deg,#fff, #fdf8ee);border:1px solid var(--line);border-radius:14px;
+    padding:36px 40px;box-shadow:0 6px 20px rgba(90,60,40,.06);
+  }
+  .plan-box h4{font-size:20px;color:var(--red-deep);letter-spacing:2px;margin-bottom:18px;}
+  .route-flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:8px 0 24px;}
+  .route-step{
+    flex:1;min-width:150px;background:#fff;border:1px solid rgba(163,21,21,.22);border-radius:10px;
+    padding:16px 14px;margin:5px;position:relative;text-align:center;
+  }
+  .route-step .r-time{font-size:12px;color:var(--gold);font-weight:700;letter-spacing:1px;}
+  .route-step .r-name{font-size:15px;font-weight:700;color:var(--red-deep);margin:4px 0;}
+  .route-step .r-do{font-size:12.5px;color:var(--ink-soft);}
+  .plan-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 34px;}
+  .plan-list li{font-size:14.5px;color:var(--ink-soft);padding-left:22px;position:relative;}
+  .plan-list li::before{content:"◆";position:absolute;left:0;top:0;color:var(--gold);font-size:11px;}
+  .plan-list li b{color:var(--red);}
+
+  /* 成果 */
+  .output-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+  .out-card{
+    background:var(--bg-card);border:1px solid var(--line);border-radius:14px;padding:30px 24px;
+    text-align:center;transition:.3s;box-shadow:0 6px 20px rgba(90,60,40,.06);
+  }
+  .out-card:hover{transform:translateY(-5px);box-shadow:0 14px 32px rgba(122,16,16,.15);}
+  .out-card .o-icon{
+    width:62px;height:62px;margin:0 auto 16px;border-radius:50%;
+    background:linear-gradient(140deg,var(--red-deep),var(--red-bright));
+    display:flex;align-items:center;justify-content:center;font-size:27px;color:#ffe9c4;
+    box-shadow:0 6px 16px rgba(122,16,16,.3);
+  }
+  .out-card h4{font-size:17px;color:var(--red-deep);margin-bottom:8px;letter-spacing:1px;}
+  .out-card p{font-size:13.5px;color:var(--ink-soft);}
+
+  /* 结语 */
+  .ending{
+    background:linear-gradient(160deg,#5c0a0a,var(--red-deep) 55%,var(--red));
+    color:#fff;text-align:center;padding:90px 24px;
+  }
+  .ending .star{color:var(--gold);font-size:30px;margin-bottom:20px;}
+  .ending h2{font-size:30px;letter-spacing:6px;margin-bottom:20px;}
+  .ending p{max-width:800px;margin:0 auto;font-size:15.5px;color:rgba(255,240,220,.88);margin-bottom:10px;}
+  footer{
+    background:#3f0808;color:rgba(255,235,215,.6);text-align:center;
+    padding:26px 24px;font-size:13px;letter-spacing:1px;
+  }
+
+  /* 动画 */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease;}
+  .reveal.on{opacity:1;transform:none;}
+
+  @media (max-width:960px){
+    .nav-links{display:none;position:absolute;top:60px;left:0;right:0;background:var(--red-deep);flex-direction:column;padding:14px 20px;gap:2px;}
+    .nav-links.open{display:flex;}
+    .nav-toggle{display:block;}
+    header.hero h1{font-size:38px;letter-spacing:5px;}
+    .hero-sub{font-size:16px;}
+    .stats-inner{grid-template-columns:repeat(2,1fr);}
+    .stat{border-right:none;}
+    .theme-grid,.youth-cols{grid-template-columns:1fr;}
+    .sites-grid,.find-grid{grid-template-columns:1fr 1fr;}
+    .output-grid{grid-template-columns:1fr 1fr;}
+    .plan-list{grid-template-columns:1fr;}
+    .sec-head h2{font-size:28px;}
+  }
+  @media (max-width:620px){
+    .sites-grid,.find-grid,.output-grid{grid-template-columns:1fr;}
+    header.hero h1{font-size:30px;}
+    .tl-item h3{font-size:18px;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo"><span class="star">★</span>凌水红色团学实践</div>
+    <button class="nav-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#theme">实践主题</a>
+      <a href="#sites">红色点位</a>
+      <a href="#process">实践过程</a>
+      <a href="#youth">青少年团学</a>
+      <a href="#findings">调研发现</a>
+      <a href="#outputs">实践成果</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <svg class="hero-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.6l2.7 6.9 7.4.4-5.8 4.6 2 7.2L12 16.8l-6.3 3.9 2-7.2L1.9 8.9l7.4-.4z"/></svg>
+  <div class="hero-kicker">寻迹凌水红脉 · 团学育人调研实践</div>
+  <h1>凌水红色团学实践</h1>
+  <div class="hero-sub">—— 本土红色资源融入基层团学育人现状调研 ——</div>
+  <p class="hero-desc">
+    从凌水烈士陵园的苍松翠柏，到百年前进步青年振臂高呼的工人运动旧址——
+    我们循着大连西南片区的红色足迹，一边梳理本土青年革命史，一边调研基层团组织育人现状，
+    让家门口的红色资源真正走进当代青少年的团课与团日。
+  </p>
+  <div class="hero-route">
+    <span class="node">凌水烈士陵园</span>
+    <span class="arrow">➤</span>
+    <span class="node">大连市早期党组织活动史教育展示基地</span>
+    <span class="arrow">➤</span>
+    <span class="node">大连中华工学会旧址纪念馆</span>
+  </div>
+</header>
+
+<div class="stats-band">
+  <div class="stats-inner">
+    <div class="stat"><div class="num">6<small>个</small></div><div class="lab">走访红色点位</div></div>
+    <div class="stat"><div class="num">312<small>份</small></div><div class="lab">回收有效问卷</div></div>
+    <div class="stat"><div class="num">14<small>人次</small></div><div class="lab">深度访谈对象</div></div>
+    <div class="stat"><div class="num">1<small>场</small></div><div class="lab">面向青少年的红色宣讲</div></div>
+  </div>
+</div>
+
+<!-- 实践主题 -->
+<section id="theme">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no">壹 / 主题阐释</div>
+      <h2>寻迹凌水红脉</h2>
+      <p>不止于"参观打卡"——把大连凌水片区的本土红色历史，与当下基层团学组织的育人实践对接起来。</p>
+    </div>
+    <div class="theme-grid">
+      <div class="theme-card reveal">
+        <h3>一句话思路</h3>
+        <p>一边<b>梳理历史</b>：从大连（凌水片区）的红色历史中，挖掘青年、团员、进步工人的事迹，整理容易被忽略的本土青年史料；</p>
+        <p>一边<b>调研现实</b>：走进社区、中小学与高校团支部，看他们如何使用家门口的红色阵地开展团日、宣讲活动，记录痛点与短板；</p>
+        <p>最终<b>落地转化</b>：形成调研报告，配套面向团支部的"凌水红色微研学路线"与青少年红色宣讲稿，把调研成果变成团学服务。</p>
+      </div>
+      <div class="thread-box reveal">
+        <div class="thread">
+          <b>历史线</b>
+          <span>百年以来大连青年革命者、工人青年、学生团员的红色故事——从福纺"四二七"大罢工的青年工人，到白色恐怖下坚持斗争的早期团员。</span>
+        </div>
+        <div class="thread">
+          <b>现实线</b>
+          <span>基层团学组织使用本地红色阵地的现状、痛点与传播短板——通过问卷、访谈，倾听讲解员、团干部、中小学团支书与青年学生的真实声音。</span>
+        </div>
+        <div class="thread">
+          <b>转化线</b>
+          <span>历史故事 + 现实需求 = 面向青少年的微研学路线、轻量化宣讲与团日方案，打通"历史青年故事 → 当代团支部育人"的完整链条。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 红色点位 -->
+<section id="sites" style="background:#fdf9f1;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no">贰 / 红色地标</div>
+      <h2>凌水红脉点位图</h2>
+      <p>按"就近优先、贴合团学"原则选定主线三点位，形成"本土青年革命 + 当代团学育人"的完整链条。</p>
+    </div>
+    <div class="sites-grid">
+      <div class="site-card reveal">
+        <div class="site-banner b1"><span class="icon">🕊️</span><span class="badge">主线 · 第一站</span></div>
+        <div class="site-body">
+          <h3>凌水烈士陵园（磨盘山）</h3>
+          <p>市级爱国主义教育基地，安葬解放战争、抗美援朝烈士，园内设英雄事迹展板。作为凌水本土红色地标，是"青年缅怀、红色志愿服务、团学仪式"的首选场所。</p>
+          <div class="site-link">▶ 祭扫志愿服务 + 陵园管理访谈</div>
+        </div>
+      </div>
+      <div class="site-card reveal">
+        <div class="site-banner b2"><span class="icon">🔥</span><span class="badge">主线 · 第二站</span></div>
+        <div class="site-body">
+          <h3>大连市早期党组织活动史教育展示基地</h3>
+          <p>聚焦大连早期工人运动与福纺"四二七"大罢工，讲述早期青年、党员在白色恐怖下开展革命斗争的故事，与团学、青年运动主题高度契合。</p>
+          <div class="site-link">▶ 跟随讲解学习 + 访谈讲解员</div>
+        </div>
+      </div>
+      <div class="site-card reveal">
+        <div class="site-banner b3"><span class="icon">✊</span><span class="badge">主线 · 第三站</span></div>
+        <div class="site-body">
+          <h3>大连中华工学会旧址纪念馆</h3>
+          <p>东北地区早期工会组织所在地，工人运动与进步青年传播革命思想的大本营，是大连青年革命史的核心地点，蕴藏百年前大连青年的爱国行动记忆。</p>
+          <div class="site-link">▶ 青年运动史料研读</div>
+        </div>
+      </div>
+    </div>
+    <div class="ext-note reveal">
+      <b>拓展走访：</b>大连理工大学校史馆（"党办大学、科技报国"，衔接新时代青年科研报国）·
+      关向应纪念馆与故居（青年运动先驱的成长之路）·
+      旅顺日俄监狱旧址与万忠墓（民族救亡史的对比参照，不作主线）。
+    </div>
+  </div>
+</section>
+
+<!-- 实践过程 -->
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no">叁 / 实践全程</div>
+      <h2>四阶段实践纪程</h2>
+      <p>从文献预习到成果产出，每一步都围绕"研究团学教育"展开——不是观光，是把红色点位当作团学育人的田野现场。</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <h3><span class="tl-phase">阶段一</span>前期筹备</h3>
+        <div class="tl-sub">STAGE 01 · PREPARATION</div>
+        <ul>
+          <li><b>文献预习</b>——查阅《红色丰碑》与大连地方党史，提前熟悉凌水烈士陵园、早期党组织、中华工学会的历史，重点标记与青年、团员相关的史实线索。</li>
+          <li><b>联系预约</b>——逐一电话预约各场馆讲解，确认访谈、拍照许可；同步对接凌水街道团工委与附近中小学团支部。</li>
+          <li><b>队内培训</b>——统一实践目标，下发访谈提纲与调研问卷，强调安全与参观礼仪，明确"研究团学教育"而非观光的定位。</li>
+          <li><b>物资准备</b>——队旗、笔记本、录音设备、鲜花与清扫工具，祭扫与志愿服务物资一步到位。</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <h3><span class="tl-phase">阶段二</span>实地走访调研</h3>
+        <div class="tl-sub">STAGE 02 · FIELD RESEARCH</div>
+        <ul>
+          <li><b>凌水烈士陵园</b>——敬献鲜花、清扫墓碑志愿服务；访谈陵园管理人员，了解青少年团学活动的接待情况、活动形式与现实困难。</li>
+          <li><b>早期党组织活动史基地</b>——跟随讲解员学习福纺"四二七"大罢工中青年工人的斗争故事；访谈讲解员，记录面向青年宣讲的内容设计。</li>
+          <li><b>中华工学会旧址</b>——系统梳理百年前大连工人青年运动与进步团体的爱国行动，挖掘本土青年革命史料。</li>
+          <li><b>补充访谈</b>——对接街道团工委、中小学团支部，了解红色团日与研学开展的频率、难点；面向青年学生发放问卷。</li>
+        </ul>
+        <div class="tl-photo">📷 <b>现场记录：</b>陵园祭扫与清扫志愿服务、展板前史料研读、讲解员访谈录音、问卷发放与回收……宣传摄制同步记录全过程。</div>
+      </div>
+      <div class="tl-item reveal">
+        <h3><span class="tl-phase">阶段三</span>研讨整理</h3>
+        <div class="tl-sub">STAGE 03 · REVIEW & ANALYSIS</div>
+        <ul>
+          <li><b>每日例会复盘</b>——汇总照片、口述记录与问卷数据，区分"历史事实"与"现实问题"两类素材。</li>
+          <li><b>问题聚焦研讨</b>——围绕三个现象展开讨论：本土红色故事对青年吸引力不足；团支部舍近求远，凌水红色资源利用率低；宣讲形式单一，缺少适合青少年的轻量化内容。</li>
+          <li><b>数据清洗统计</b>——整理有效问卷，交叉分析不同年龄段青少年对本土红色历史的知晓度与参与意愿。</li>
+        </ul>
+      </div>
+      <div class="tl-item reveal">
+        <h3><span class="tl-phase">阶段四</span>成果产出与转化</h3>
+        <div class="tl-sub">STAGE 04 · OUTPUT</div>
+        <ul>
+          <li><b>调研报告</b>——呈现现状、问题与对策，核心推荐一条低成本、适合团支部半日完成的微研学路线。</li>
+          <li><b>配套成果</b>——红色宣讲稿、短视频、公众号推送与研学打卡手册陆续成型。</li>
+          <li><b>实践转化</b>——面向社区与团支部开展一次小型红色宣讲，把纸面成果带回青少年中间。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 青少年团学（重点） -->
+<section id="youth">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no">肆 / 核心关切</div>
+      <h2>青少年 × 团学育人</h2>
+      <p>本次实践的核心关切：让百年前的青年故事，讲给今天的青少年听；让家门口的红色阵地，成为团支部育人的日常课堂。</p>
+    </div>
+
+    <div class="youth-banner reveal">
+      <h3>从历史中的大连青年，到今天的共青团员</h3>
+      <p>百年前，福纺纱厂的青年工人为反抗压迫振臂而起；白色恐怖下，大连早期团员与进步青年冒着生命危险传播革命火种。这段发生在"家门口"的青年奋斗史，正是新时代青少年理想信念教育最鲜活的乡土教材。</p>
+    </div>
+
+    <div class="youth-cols">
+      <div class="youth-card reveal">
+        <h4><span class="dot"></span>历史线：本土青年革命故事挖掘</h4>
+        <p>在早期党组织活动史基地与中华工学会旧址，重点整理了<span class="hl">福纺"四二七"大罢工</span>中青年工人的斗争历程——1926年，大连福纺纱厂千余名工人为反抗日本资本家压迫举行大罢工，其中大量不满二十岁的青年纱锭工人坚持斗争近百日，最终取得胜利，成为东北地区工人运动史上的重要一页。</p>
+        <p>同时梳理了大连早期共青团员与进步青年在白色恐怖下<span class="hl">秘密散发传单、组织读书会、传播马克思主义</span>的史实，形成一份"大连本土青年革命故事清单"。</p>
+      </div>
+      <div class="youth-card reveal">
+        <h4><span class="dot"></span>现实线：青少年团学参与现状调研</h4>
+        <p>面向大中小学生、社区青年发放问卷 <span class="hl">312 份</span>，回收有效问卷 <span class="hl">305 份</span>；访谈讲解员、街道团工委干部、中小学团支书、老党员等 <span class="hl">14 人次</span>。</p>
+        <p>调研聚焦三个问题：青少年对<span class="hl">家门口红色资源的知晓程度</span>；团支部开展红色团日活动的<span class="hl">频率与形式</span>；青少年<span class="hl">乐于接受</span>的红色教育形式偏好。</p>
+      </div>
+    </div>
+
+    <div class="survey-box reveal">
+      <h4>问卷数据速览</h4>
+      <div class="s-desc">（有效样本 305 份 · 覆盖大学生、中学生、社区青年）</div>
+      <div class="bar-row">
+        <div class="bar-label"><span>听说过福纺"四二七"大罢工，但不了解细节</span><b>41%</b></div>
+        <div class="bar-track"><div class="bar-fill" data-w="41"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label"><span>不知道凌水本地有烈士陵园等红色点位</span><b>62%</b></div>
+        <div class="bar-track"><div class="bar-fill gold" data-w="62"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label"><span>所在团支部/班级一学年内未组织过本土红色研学</span><b>58%</b></div>
+        <div class="bar-track"><div class="bar-fill" data-w="58"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label"><span>更愿意参加"走访点位 + 青年故事宣讲"形式的红色活动</span><b>65%</b></div>
+        <div class="bar-track"><div class="bar-fill gold" data-w="65"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label"><span>愿意成为红色故事宣讲志愿者</span><b>76%</b></div>
+        <div class="bar-track"><div class="bar-fill" data-w="76"></div></div>
+      </div>
+    </div>
+
+    <div class="youth-card reveal" style="margin-top:36px;">
+      <h4><span class="dot"></span>面向青少年的转化行动</h4>
+      <p style="margin-bottom:14px;">基于历史与现实两条线的调研结果，实践把成果直接转化为青少年听得懂、愿意来的团学产品：</p>
+      <div class="youth-story">
+        <h5>① "凌水红色半日微研学"路线</h5>
+        <p>串联凌水烈士陵园 → 早期党组织活动史基地 → 中华工学会旧址，全程半日、公交可达、零门票成本，配套研学打卡手册与任务卡，普通团支部即可自主组织。</p>
+      </div>
+      <div class="youth-story">
+        <h5>② 青少年红色宣讲稿与短视频</h5>
+        <p>以"和你同龄的大连青年"为叙事视角撰写宣讲稿，把百年前的青年工人、早期团员的故事讲成"同龄人的选择"；剪辑走访短视频与公众号推送，适配青少年媒介习惯。</p>
+      </div>
+      <div class="youth-story">
+        <h5>③ 一场面向社区的青少年红色宣讲</h5>
+        <p>实践收官阶段，面向社区青少年与团支部开展小型红色宣讲现场活动，用调研中整理的本土青年故事试讲，现场收集反馈并迭代宣讲内容。</p>
+      </div>
+      <div class="youth-story">
+        <h5>④ 陵园祭扫 + 青年志愿服务示范</h5>
+        <p>在凌水烈士陵园开展清扫墓碑、敬献鲜花志愿服务，形成一套可复制的"祭扫 + 仪式 + 故事宣讲"团日活动模板，供基层团支部取用。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 调研发现 -->
+<section id="findings" style="background:#fdf9f1;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no">伍 / 调研发现</div>
+      <h2>三个突出问题</h2>
+      <p>访谈与问卷相互印证，凌水本土红色资源"内涵丰富"与"利用不足"并存。</p>
+    </div>
+    <div class="find-grid">
+      <div class="find-card reveal">
+        <div class="f-no">01</div>
+        <h4>知晓度低：家门口的红色历史被忽略</h4>
+        <p>超六成受访青少年不知道凌水本地就有烈士陵园等红色点位，四成以上从未听说过福纺"四二七"大罢工。本土红色故事在青少年中传播有限，"身边的红色历史"成了"最熟悉的陌生史"。</p>
+      </div>
+      <div class="find-card reveal">
+        <div class="f-no">02</div>
+        <h4>利用率低：团支部"舍近求远"</h4>
+        <p>不少团支部组织红色研学时倾向选择距离较远的知名场馆，而近在咫尺的凌水红色点位一学年使用率偏低。陵园与基地方面也反映：青少年团队接待量不饱和，活动以祭扫参观为主，形式较为传统。</p>
+      </div>
+      <div class="find-card reveal">
+        <div class="f-no">03</div>
+        <h4>形式单一：缺少适配青少年的轻量化内容</h4>
+        <p>现有宣讲以讲解员单向讲述为主，缺少适合当代大学生、中小学生的互动化、故事化、任务化设计。问卷显示，65% 的青少年更偏好"点位走访 + 青年故事宣讲"相结合的参与式形式。</p>
+      </div>
+    </div>
+
+    <div class="plan-box reveal">
+      <h4>对策建议：把红色资源转化为团学育人产品</h4>
+      <div class="route-flow">
+        <div class="route-step"><div class="r-time">上午 09:00</div><div class="r-name">凌水烈士陵园</div><div class="r-do">祭扫仪式 · 志愿清扫 · 英烈事迹研读</div></div>
+        <div class="route-step"><div class="r-time">上午 10:30</div><div class="r-name">早期党组织活动史基地</div><div class="r-do">专题讲解 · 福纺青年斗争故事</div></div>
+        <div class="route-step"><div class="r-time">午后 13:30</div><div class="r-name">中华工学会旧址</div><div class="r-do">青年运动史料研读 · 打卡任务</div></div>
+        <div class="route-step"><div class="r-time">午后 15:00</div><div class="r-name">研学复盘会</div><div class="r-do">同龄人视角分享 · 团课微宣讲</div></div>
+      </div>
+      <ul class="plan-list">
+        <li><b>建立"凌水红色微研学"常态化机制</b>——半日路线公交直达、零门票成本，团支部可自主复制，建议纳入区域团建资源清单。</li>
+        <li><b>开发"同龄人的选择"系列宣讲内容</b>——用"和你同龄的大连青年"视角重述百年前的青年斗争史，增强青少年的代入感。</li>
+        <li><b>推动馆校、馆街共建</b>——为场馆与周边中小学、社区团组织牵线，建立讲解志愿服务与青少年研学预约的固定通道。</li>
+        <li><b>用新媒体激活传播</b>——以短视频、公众号推送、打卡手册等青少年习惯的媒介形态，持续输出本土红色故事。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 成果 -->
+<section id="outputs">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no">陆 / 实践成果</div>
+      <h2>结项成果清单</h2>
+      <p>一份报告为骨架，多形态成果为血肉——所有成果均可直接供基层团支部、街道与场馆取用。</p>
+    </div>
+    <div class="output-grid">
+      <div class="out-card reveal">
+        <div class="o-icon">📄</div>
+        <h4>结项调研报告</h4>
+        <p>《寻迹凌水红脉——本土红色资源融入基层团学育人现状调研报告》，完整呈现调研过程、数据发现与对策建议。</p>
+      </div>
+      <div class="out-card reveal">
+        <div class="o-icon">🗺️</div>
+        <h4>凌水红色微研学路线</h4>
+        <p>面向团支部的半日研学路线方案，配套研学打卡手册与任务卡，低成本、可复制。</p>
+      </div>
+      <div class="out-card reveal">
+        <div class="o-icon">🎤</div>
+        <h4>红色宣讲稿与宣讲实践</h4>
+        <p>"同龄人的选择"青少年红色宣讲稿一套，并在社区完成一场面向青少年的现场宣讲。</p>
+      </div>
+      <div class="out-card reveal">
+        <div class="o-icon">🎬</div>
+        <h4>新媒体传播矩阵</h4>
+        <p>走访纪实短视频与系列公众号推送，让本土红色故事以青少年熟悉的方式持续传播。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ending">
+  <div class="star">★</div>
+  <h2>让家门口的红色火种，燃在青少年心中</h2>
+  <p>百年前，大连的青年工人与进步团员在这片土地上写下青春答卷；</p>
+  <p>百年后，我们循迹凌水红脉，把他们的故事带回团课、带回社区、带回青少年的记忆里。</p>
+  <p style="margin-top:18px;font-size:13px;color:rgba(255,235,215,.55);">凌水红色团学实践 · 寻迹凌水红脉调研实践队 · 2026</p>
+</div>
+
+<footer>凌水红色团学实践网站 | 寻迹凌水红脉——本土红色资源融入团学育人调研</footer>
+
+<script>
+  // 滚动显现动画
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('on');
+        // 触发条形图
+        e.target.querySelectorAll('.bar-fill').forEach(b=>{
+          b.style.width = b.dataset.w + '%';
+        });
+      }
+    });
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // 移动端菜单收起
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open'));
+  });
+</script>
+</body>
+</html>
