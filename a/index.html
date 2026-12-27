@@ -373,6 +373,88 @@ footer{background:#150e0b;color:#b7a58a;padding:70px 0 34px}
   *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
 }
+/* ===== Deep exploration (new) ===== */
+.ex-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.ex-tab{border:1px solid var(--line);background:transparent;padding:11px 22px;font-size:13px;letter-spacing:.12em;
+  color:#6b5b4c;transition:.25s;font-family:var(--serif);cursor:pointer}
+.ex-tab:hover{border-color:var(--red);color:var(--red)}
+.ex-tab.active{background:var(--red);color:#fff4df;border-color:var(--red)}
+.ex-panel{display:none}
+.ex-panel.active{display:block}
+.symbol-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.symbol-tile{background:var(--card);border:1px solid var(--line);padding:18px 10px;text-align:center;cursor:pointer;transition:.3s}
+.symbol-tile:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:var(--gold)}
+.symbol-tile.active{border-color:var(--red);background:#fbefdd}
+.symbol-tile .glyph{width:58px;height:58px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;
+  background:var(--red);color:#f7e6c8;font-family:var(--brush);font-size:30px;line-height:1;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.symbol-tile .homophone{font-size:11px;letter-spacing:.18em;color:var(--gold);display:block;min-height:16px}
+.symbol-tile b{display:block;font-size:13px;margin-top:4px;letter-spacing:.08em}
+.symbol-detail{margin-top:22px;border-left:2px solid var(--gold);background:rgba(255,250,238,.65);padding:24px 28px;min-height:128px}
+.symbol-detail h3{font-size:21px;letter-spacing:.08em;margin-bottom:6px}
+.symbol-detail .hom{color:var(--red);font-size:13px;letter-spacing:.1em;margin-bottom:10px;display:block}
+.symbol-detail p{font-size:13.5px;line-height:2.1;color:var(--muted)}
+.symbol-detail .combo{margin-top:12px;font-size:12px;color:#8a6a35;letter-spacing:.04em;border-top:1px dashed var(--line);padding-top:10px}
+.atlas-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
+.astat{border-top:2px solid var(--gold);padding:18px 4px 8px}
+.astat b{font-size:clamp(28px,3.3vw,44px);font-weight:900;color:var(--ink);letter-spacing:.01em}
+.astat b em{font-style:normal;font-size:.4em;color:var(--gold);margin-left:5px;font-weight:500}
+.astat>span{display:block;font-size:11px;color:var(--muted);margin-top:6px;letter-spacing:.1em}
+.atlas-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px}
+.atlas-card{border:1px solid var(--line);background:var(--card);padding:26px 28px}
+.atlas-card h3{font-size:18px;letter-spacing:.08em;margin-bottom:16px}
+.atlas-card.wide{grid-column:1/-1}
+.atlas-note{font-size:11px;color:var(--muted);line-height:1.9;margin-top:16px}
+.schools{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.school{border:1px solid rgba(176,138,76,.32);padding:18px;background:rgba(255,250,238,.5)}
+.school span{font-size:11px;color:var(--gold);letter-spacing:.2em}
+.school b{display:block;font-family:var(--brush);font-size:26px;color:var(--red);font-weight:400;margin:6px 0 8px}
+.school p{font-size:12px;line-height:1.9;color:var(--muted)}
+.bars{display:grid;gap:14px;margin-top:6px}
+.bar-row{display:grid;grid-template-columns:112px 1fr 62px;align-items:center;gap:12px;font-size:12px;color:#6b5b4c}
+.bar-track{height:16px;background:rgba(176,138,76,.16);position:relative;border-radius:2px;overflow:hidden}
+.bar-fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--red),#c97a44);border-radius:2px}
+.bar-num{text-align:right;color:var(--red);font-weight:600}
+.fact-list{display:grid;gap:12px;margin-top:8px}
+.fact-list div{display:flex;gap:14px;font-size:12px;line-height:1.9;color:var(--muted)}
+.fact-list b{color:var(--ink);flex:none;font-size:12px;letter-spacing:.04em;min-width:78px}
+.theme-map{margin-top:30px;border-top:1px solid var(--line);padding-top:24px}
+.theme-map h3{font-size:18px;letter-spacing:.08em;margin-bottom:16px}
+.theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.theme-grid>div{border:1px solid var(--line);background:var(--card);padding:16px 18px}
+.theme-grid b{display:block;color:var(--red);font-size:14px;letter-spacing:.1em;margin-bottom:6px}
+.theme-grid span{font-size:12px;color:var(--muted);line-height:1.8}
+.space-wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;align-items:start}
+.room{position:relative;width:100%;aspect-ratio:1.92/1;background:#e9d8b6;border:1px solid var(--gold);
+  box-shadow:20px 22px 0 rgba(176,138,76,.12);overflow:hidden}
+.room svg{display:block;width:100%;height:100%}
+.spot{cursor:pointer;transition:.25s}
+.spot rect{fill:rgba(255,248,228,.26);stroke:var(--red);stroke-width:1.8;stroke-dasharray:7 6;transition:.25s}
+.spot text{fill:var(--red-deep);font-size:22px;letter-spacing:2px;pointer-events:none;font-family:var(--serif);font-weight:600}
+.spot:hover rect,.spot.active rect{fill:rgba(156,47,38,.18);stroke-width:2.6;stroke-dasharray:none}
+.spot:hover text,.spot.active text{fill:#7c211b}
+.space-detail{border:1px solid var(--line);background:var(--card);padding:28px}
+.space-detail .kicker{margin-bottom:12px}
+.space-detail h3{font-size:23px;letter-spacing:.08em;margin-bottom:12px}
+.space-detail p{font-size:13.5px;line-height:2.1;color:var(--muted)}
+.space-tags{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.space-tags span{font-size:11px;border:1px solid #c8b48e;padding:4px 10px;color:#8a6a35;letter-spacing:.04em}
+.further{margin-top:28px;border:1px dashed rgba(176,138,76,.4);padding:18px 22px;background:rgba(255,255,255,.02)}
+.further h4{font-size:12px;letter-spacing:.2em;color:#e3cd9f;margin-bottom:10px}
+.further a{display:block;font-size:12px;color:#cbbba1;line-height:2.1;border-bottom:1px solid transparent;transition:.25s}
+.further a:hover{color:#e9c98d;border-color:var(--gold)}
+.craft-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.craft-fact{border:1px solid rgba(176,138,76,.3);padding:18px 20px;background:rgba(255,255,255,.03)}
+.craft-fact b{display:block;font-size:15px;letter-spacing:.1em;color:#f0e0bf;margin-bottom:6px}
+.craft-fact span{font-size:12px;line-height:1.9;color:#a8967c}
+@media(max-width:900px){
+  .symbol-grid{grid-template-columns:repeat(3,1fr)}
+  .atlas-stats{grid-template-columns:repeat(2,1fr)}
+  .atlas-grid,.space-wrap{grid-template-columns:1fr}
+  .schools{grid-template-columns:1fr}
+  .craft-facts{grid-template-columns:1fr}
+  .theme-grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -396,6 +478,7 @@ footer{background:#150e0b;color:#b7a58a;padding:70px 0 34px}
     <a href="#studio">套色工坊</a>
     <a href="#film">影像展厅</a>
     <a href="#experience">互动体验</a>
+    <a href="#explore">深度探索</a>
     <a href="#gallery" class="nav-cta">开启展览 ↗</a>
   </div>
 </div></nav>
@@ -536,16 +619,22 @@ footer{background:#150e0b;color:#b7a58a;padding:70px 0 34px}
     <div class="counter"><b><span class="count" data-to="9">0</span><em>件</em></b><span>真实馆藏影像 · 主题图鉴</span></div>
   </div>
   <div class="timeline">
-    <div class="tl-item reveal"><div class="tl-era">明代 · 肇始</div><h3>运河之畔，版印初起</h3>
-      <p>杨柳青镇地处京杭大运河沿线，水陆交通便利、纸业与雕版业兴盛。明代中后期，木版年画在此逐渐兴起，成为岁时节令的民间之物。</p></div>
-    <div class="tl-item reveal"><div class="tl-era">清乾隆 · 嘉庆 · 鼎盛</div><h3>家家会点染，户户善丹青</h3>
-      <p>清代中期，杨柳青年画进入鼎盛时期，画店林立、名手辈出，作品随运河商路远销南北，并与苏州桃花坞年画并称「南桃北柳」。</p></div>
-    <div class="tl-item reveal"><div class="tl-era">近现代 · 薪火</div><h3>乱世存续，旧版重光</h3>
-      <p>时代变迁中，技艺几度沉浮。几代艺人收集旧版、整理画样、恢复传统品种，使刻印与彩绘的手艺薪火相传。</p></div>
+    <div class="tl-item reveal"><div class="tl-era">元代 · 传说肇始</div><h3>运河之畔，版印初起</h3>
+      <p>相传元顺帝时，善雕刻的艺人霍玉堂避难至杨柳青，见遍地枣木宜于刻版，遂在年节刻印门神、灶王、钟馗售卖，乡人争相仿效，年画由此在民间扎根。</p></div>
+    <div class="tl-item reveal"><div class="tl-era">明 · 永乐</div><h3>运河疏通，画业得水</h3>
+      <p>明永乐年间大运河重新疏通，南方精致的纸张与水彩顺流运抵杨柳青，当地绘画艺术因之发展，木版年画渐成气候。</p></div>
+    <div class="tl-item reveal"><div class="tl-era">清 · 雍正 — 乾隆</div><h3>最风行时，风格严谨</h3>
+      <p>清代雍正、乾隆至光绪初年，杨柳青年画最为风行；康乾时期风格严谨、背景简洁，注重人物神情，代表人物有齐健隆、戴廉增。</p></div>
+    <div class="tl-item reveal"><div class="tl-era">清 · 乾隆 — 嘉庆 · 鼎盛</div><h3>家家会点染，户户善丹青</h3>
+      <p>清代中期进入全盛：戴廉增画店一年出品 2000 件、每件 500 张，约百万幅；全镇连同周边三十余村，画店鳞次栉比，并与苏州桃花坞并称「南桃北柳」。</p></div>
+    <div class="tl-item reveal"><div class="tl-era">清 · 嘉庆 — 道光</div><h3>画风一变，齐戴分流</h3>
+      <p>嘉庆、道光年间画风渐趋活泼，画面热闹、色彩丰富、背景多样；清中叶形成以历史故事为主的齐家与以小说戏曲为主的戴家。</p></div>
+    <div class="tl-item reveal"><div class="tl-era">清末 · 霍派鼎足</div><h3>集大成者，玉成号立</h3>
+      <p>清末霍家集齐、戴两家之长，三大派形成鼎足；1926 年霍派五世传人霍玉棠创建「玉成号」画庄，年画渐次复苏。</p></div>
+    <div class="tl-item reveal"><div class="tl-era">近现代 · 薪火重光</div><h3>抢救、整理与传承</h3>
+      <p>抗战时期画业一度停业，1949 年后经多次抢救、搜集、整理而获新生；霍庆有、霍庆顺等传承人延续勾、刻、印、绘、裱全套技艺。</p></div>
     <div class="tl-item reveal"><div class="tl-era">2006 · 国家级非遗</div><h3>列入名录，系统性保护</h3>
-      <p>杨柳青木版年画列入第一批国家级非物质文化遗产名录，从家族与作坊传承走向记录、研究、传习并重的系统性保护。</p></div>
-    <div class="tl-item reveal"><div class="tl-era">当代 · 数字新生</div><h3>从案头木版，到云端展厅</h3>
-      <p>数字采集、创意设计与网络传播为年画打开新入口。本站正是一次尝试：让古老纹样在屏幕上重新被看见、被理解、被分享。</p></div>
+      <p>杨柳青木版年画列入第一批国家级非物质文化遗产名录；当代以数字采集、创意设计与网络传播，为古老纹样打开新的入口。</p></div>
   </div>
 </div></section>
 
@@ -566,6 +655,17 @@ footer{background:#150e0b;color:#b7a58a;padding:70px 0 34px}
   <div class="sources-note reveal">
     <b>影像来源与授权说明</b> · 本图鉴九件作品均为真实馆藏或著录年画的数字影像，原始文件发布于 Wikimedia Commons：八件为公共领域（Public Domain），《美人戏婴图》为 CC BY-SA 4.0。每张卡片的详情页均附原始文件链接与授权信息，引用或二次使用时请保留出处；个别影像加载失败时，将自动回退为本站原创概念插画。互动区域的福娃、套色纹样仍为原创概念示意。
   </div>
+  <div class="theme-map reveal">
+    <h3>题材谱系 · 年画画什么</h3>
+    <div class="theme-grid">
+      <div><b>吉祥寓意</b><span>连年有余 · 连生贵子 · 福缘善庆 · 花开富贵</span></div>
+      <div><b>故事人物</b><span>忠义堂 · 竹林七贤 · 三国水浒 · 戏曲戏出</span></div>
+      <div><b>民俗生活</b><span>庆赏元宵 · 高跷图 · 庄稼忙 · 秋江晚渡</span></div>
+      <div><b>时事改良</b><span>女子求学 · 文明娶亲 · 抢当铺</span></div>
+      <div><b>门神门画</b><span>钟馗 · 秦琼尉迟恭 · 关公张飞 · 财神 · 门童</span></div>
+      <div><b>娃娃仕女</b><span>五子夺莲 · 美人戏婴 · 麒麟送子</span></div>
+    </div>
+  </div>
 </div></section>
 
 <!-- ================= 03 CRAFT ================= -->
@@ -576,6 +676,11 @@ footer{background:#150e0b;color:#b7a58a;padding:70px 0 34px}
   </div>
   <div class="process reveal" id="process"></div>
   <div class="process-detail reveal" id="processDetail"></div>
+  <div class="craft-facts reveal">
+    <div class="craft-fact"><b>画门子</b><span>画师站着作画：门板上贴好印了轮廓的宣纸，边画边退后端详，一幅少则三五日、多则十天半月。</span></div>
+    <div class="craft-fact"><b>粗活 · 细活</b><span>同一张墨线坯子，可画成精描细绘的「细活」，也可画成豪放粗犷的「粗活」，风格迥异。</span></div>
+    <div class="craft-fact"><b>半印半绘</b><span>木版套印定下骨法与色块，手工开脸、晕染补出神韵——版画的刀味与绘画的笔触在此汇合。</span></div>
+  </div>
 </div></section>
 
 <!-- ================= 04 PRINT STUDIO ================= -->
@@ -683,6 +788,12 @@ footer{background:#150e0b;color:#b7a58a;padding:70px 0 34px}
       </div>
     </div>
   </div>
+  <div class="further reveal">
+    <h4>延伸观看 / 延伸阅读</h4>
+    <a href="https://cn.chinadaily.com.cn/a/202508/07/WS6894a91da310ebef36290e98.html" target="_blank" rel="noopener">中国日报 · 何以中国｜国家级非遗传承人：杨柳青年画内涵丰富，守正创新 ↗</a>
+    <a href="https://cflac.org.cn/gymssy/ctgymsml/mjnhbhnmh/201305/t20130530_193729.html" target="_blank" rel="noopener">中国文艺网 · 杨柳青年画（中国传统及民间工艺美术网） ↗</a>
+    <a href="https://www.ihchina.cn/project.html" target="_blank" rel="noopener">中国非物质文化遗产网 · 国家级非遗代表性项目名录 ↗</a>
+  </div>
 </div></section>
 
 <!-- ================= 06 EXPERIENCE ================= -->
@@ -743,10 +854,116 @@ footer{background:#150e0b;color:#b7a58a;padding:70px 0 34px}
   </div>
 </div></section>
 
-<!-- ================= 07 STATEMENT ================= -->
+<!-- ================= 08 DEEP EXPLORATION ================= -->
+<section class="section" id="explore"><div class="wrap">
+  <div class="section-head reveal">
+    <div><div class="kicker">08 / DEEP EXPLORATION</div><h2>吉祥密码 · 数据看板 · 年俗空间</h2></div>
+    <p>换三个角度走进年画：拆解画里的谐音寓意，看清一门手艺的家底规模，再把年画送回它原本张贴的居室空间。</p>
+  </div>
+  <div class="ex-tabs reveal" id="exTabs">
+    <button class="ex-tab active" data-ex="symbols">吉祥密码</button>
+    <button class="ex-tab" data-ex="atlas">数据看板</button>
+    <button class="ex-tab" data-ex="space">年俗空间</button>
+  </div>
+
+  <div class="ex-panel active" id="ex-symbols">
+    <div class="symbol-grid" id="symbolGrid"></div>
+    <div class="symbol-detail" id="symbolDetail"></div>
+  </div>
+
+  <div class="ex-panel" id="ex-atlas">
+    <div class="atlas-stats">
+      <div class="astat"><b><span data-countto="6508">0</span><em>块</em></b><span>画社现存古版</span></div>
+      <div class="astat"><b><span data-countto="1305">0</span><em>种</em></b><span>完整可印画版</span></div>
+      <div class="astat"><b><span data-countto="700">0</span><em>种</em></b><span>明代以来彩色年画</span></div>
+      <div class="astat"><b><span data-countto="2018">0</span><em>种</em></b><span>线描坯子</span></div>
+    </div>
+    <div class="atlas-grid">
+      <div class="atlas-card">
+        <h3>本展厅图鉴 · 题材分布</h3>
+        <div class="bars" id="catBars"></div>
+        <p class="atlas-note">按本站「数字作品图鉴」实际收录的 9 件作品统计；年画题材远不止于此。</p>
+      </div>
+      <div class="atlas-card">
+        <h3>清代中期 · 一店之年</h3>
+        <div class="fact-list">
+          <div><b>约 100 万幅</b><span>戴廉增画店年产成品 2000 件、每件 500 张，合计约百万幅。</span></div>
+          <div><b>30 余村</b><span>杨柳青镇连同周边村落，几乎家家参与点染丹青。</span></div>
+          <div><b>数千画样</b><span>流传画样（粉本）数以千计，随运河远销南北。</span></div>
+          <div><b>南桃北柳</b><span>与苏州桃花坞并称，公推为「中国年画之首」。</span></div>
+        </div>
+      </div>
+      <div class="atlas-card wide">
+        <h3>鼎足三派 · 齐 / 戴 / 霍</h3>
+        <div class="schools">
+          <div class="school"><span>清中叶 · 齐家</span><b>齐健隆</b><p>以历史故事为主，人物众多、布局饱满。</p></div>
+          <div class="school"><span>清中叶 · 戴家</span><b>戴廉增</b><p>以小说戏曲为主，情节热闹、世俗气息浓。</p></div>
+          <div class="school"><span>清末 · 霍家</span><b>霍玉棠</b><p>集两家之长，1926 年创“玉成号”画庄。</p></div>
+        </div>
+      </div>
+    </div>
+    <p class="atlas-note">数据来源：中国文艺网《杨柳青年画》（中国传统及民间工艺美术网）、中国日报《何以中国｜国家级非遗传承人：杨柳青年画》。</p>
+  </div>
+
+  <div class="ex-panel" id="ex-space">
+    <div class="space-wrap">
+      <div>
+        <div class="room">
+          <svg viewBox="0 0 1000 520" id="spaceDiagram" role="img" aria-label="传统居室中张贴年画的位置示意">
+            <defs>
+              <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#f6ecd4"/><stop offset="1" stop-color="#e6d2aa"/>
+              </linearGradient>
+              <pattern id="lattice" width="46" height="46" patternUnits="userSpaceOnUse">
+                <path d="M0 46 L46 0 M0 0 L46 46" stroke="#c9b184" stroke-width="1" opacity=".32"/>
+              </pattern>
+            </defs>
+            <rect width="1000" height="520" fill="url(#wallG)"/>
+            <rect width="1000" height="70" fill="#7c211b" opacity=".07"/>
+            <rect y="438" width="1000" height="82" fill="#c9ab7c" opacity=".66"/>
+            <line x1="0" y1="438" x2="1000" y2="438" stroke="#9c7a45" stroke-width="2" opacity=".55"/>
+            <rect x="60" y="150" width="170" height="290" fill="url(#lattice)" opacity=".5"/>
+            <rect x="52" y="142" width="186" height="304" fill="none" stroke="#9c7a45" stroke-width="3" opacity=".45"/>
+            <rect x="680" y="108" width="220" height="204" fill="url(#lattice)" stroke="#9c7a45" stroke-width="3" opacity=".42"/>
+            <rect x="238" y="318" width="354" height="132" fill="#c9ab7c" opacity=".4"/>
+            <rect x="746" y="348" width="198" height="112" fill="#b79a6a" opacity=".5"/>
+            <g class="spot" data-space="door" tabindex="0" role="button" aria-label="门画">
+              <rect x="60" y="150" width="170" height="290"/>
+              <text x="145" y="300" text-anchor="middle">门 画</text>
+            </g>
+            <g class="spot" data-space="center" tabindex="0" role="button" aria-label="中堂">
+              <rect x="420" y="90" width="180" height="240"/>
+              <text x="510" y="222" text-anchor="middle">中 堂</text>
+            </g>
+            <g class="spot" data-space="window" tabindex="0" role="button" aria-label="窗旁画">
+              <rect x="690" y="120" width="200" height="180"/>
+              <text x="790" y="215" text-anchor="middle">窗 旁 画</text>
+            </g>
+            <g class="spot" data-space="kang" tabindex="0" role="button" aria-label="炕头画">
+              <rect x="250" y="330" width="330" height="95"/>
+              <text x="415" y="385" text-anchor="middle">炕 头 画</text>
+            </g>
+            <g class="spot" data-space="stove" tabindex="0" role="button" aria-label="灶王">
+              <rect x="760" y="360" width="170" height="95"/>
+              <text x="845" y="415" text-anchor="middle">灶 王</text>
+            </g>
+            <g class="spot" data-space="side" tabindex="0" role="button" aria-label="条屏">
+              <rect x="330" y="80" width="72" height="200"/>
+              <text x="366" y="185" text-anchor="middle">条屏</text>
+            </g>
+            <text x="500" y="48" text-anchor="middle" font-size="17" fill="#8a6a35" letter-spacing="3">点击图中区域 · 看年画贴在哪儿</text>
+          </svg>
+        </div>
+      </div>
+      <div class="space-detail" id="spaceDetail"></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= 09 STATEMENT ================= -->
 <section class="section dark" id="about"><div class="wrap">
   <div class="section-head reveal">
-    <div><div class="kicker">07 / PROJECT STATEMENT</div><h2>让非遗内容拥有新的传播入口</h2></div>
+    <div><div class="kicker">09 / PROJECT STATEMENT</div><h2>让非遗内容拥有新的传播入口</h2></div>
   </div>
   <p class="statement-copy reveal">本项目尝试将非遗文化内容、视觉设计、视频剪辑与网页交互结合，搭建一个可持续扩展的数字展厅原型。网站不仅展示内容，也通过影像与互动降低理解门槛，让传统文化以更贴近年轻受众的方式传播——从「被保护的遗产」，成为「被使用的美学」。</p>
   <div class="values">
@@ -772,10 +989,11 @@ footer{background:#150e0b;color:#b7a58a;padding:70px 0 34px}
       <a href="#studio">套色工坊 · 分版套印</a>
       <a href="#film">影像展厅 · 分镜企划</a>
       <a href="#experience">互动体验 · 配色与问答</a>
+      <a href="#explore">深度探索 · 吉祥密码与数据看板</a>
     </div>
     <div>
       <h4>展陈说明</h4>
-      <p>本站为数字展厅概念原型，用于非遗数字传播设计探索。图鉴影像均来自 Wikimedia Commons 发布的公共领域 / CC BY-SA 4.0 资源，原作馆藏信息与原始文件链接见各作品详情；首屏与互动区插画为原创概念示意。正式展陈前请再次复核各文件页的授权状态。</p>
+      <p>本站为数字展厅概念原型，用于非遗数字传播设计探索。图鉴影像均来自 Wikimedia Commons 发布的公共领域 / CC BY-SA 4.0 资源，原作馆藏信息与原始文件链接见各作品详情；首屏与互动区插画为原创概念示意。正式展陈前请再次复核各文件页的授权状态。<br><br>史料参考：中国文艺网《杨柳青年画》、中国日报《何以中国｜国家级非遗传承人》、中国非物质文化遗产网、Wikimedia Commons。</p>
     </div>
   </div>
   <div class="foot-bottom">
@@ -824,7 +1042,7 @@ $("#menu").onclick=()=>$("#links").classList.toggle("open");
 $$("#links a").forEach(a=>a.onclick=()=>$("#links").classList.remove("open"));
 
 /* Active section highlight */
-const secIds=["story","gallery","craft","studio","film","experience"];
+const secIds=["story","gallery","craft","studio","film","experience","explore"];
 const navMap={};$$("#links a").forEach(a=>{const id=a.getAttribute("href").slice(1);if(secIds.includes(id)&&!navMap[id])navMap[id]=a});
 const secIO=new IntersectionObserver(es=>es.forEach(e=>{
   if(e.isIntersecting){Object.values(navMap).forEach(a=>a.classList.remove("active"));
@@ -884,10 +1102,11 @@ const mq=$("#marquee");mq.innerHTML+=mq.innerHTML;
 const cntIO=new IntersectionObserver(es=>es.forEach(e=>{
   if(!e.isIntersecting)return;cntIO.unobserve(e.target);
   const el=e.target,to=+el.dataset.to,t0=performance.now(),dur=reduced?1:1600;
-  (function step(t){
-    const k=Math.min((t-t0)/dur,1),v=Math.round(to*(1-Math.pow(1-k,3)));
+  (function step(){
+    const k=Math.min(Math.max((performance.now()-t0)/dur,0),1),v=Math.round(to*(1-Math.pow(1-k,3)));
     el.textContent=v;if(k<1)requestAnimationFrame(step);
-  })(t0);
+  })();
+  setTimeout(()=>{el.textContent=to},dur+100);
 }),{threshold:.5});
 $$(".count").forEach(el=>cntIO.observe(el));
 
@@ -1243,6 +1462,91 @@ function playFile(file){
   const url=URL.createObjectURL(file);
   $("#videoBox").innerHTML=`<video controls autoplay playsinline style="width:100%;height:100%;object-fit:contain;background:#000" src="${url}"></video>`;
 }
+
+/* ---------- Deep exploration (new) ---------- */
+(function(){
+  const tabs=$$("#exTabs .ex-tab");
+  const panels={symbols:$("#ex-symbols"),atlas:$("#ex-atlas"),space:$("#ex-space")};
+  let atlasDone=false;
+  function animateAtlas(){
+    if(atlasDone)return;atlasDone=true;
+    panels.atlas.querySelectorAll("[data-countto]").forEach(el=>{
+      const to=+el.dataset.countto,t0=performance.now(),dur=reduced?1:1500;
+      (function step(){const k=Math.min(Math.max((performance.now()-t0)/dur,0),1);
+        el.textContent=Math.round(to*(1-Math.pow(1-k,3)));
+        if(k<1)requestAnimationFrame(step);})();
+      setTimeout(()=>{el.textContent=to},dur+100);
+    });
+  }
+  tabs.forEach(b=>b.onclick=()=>{
+    tabs.forEach(x=>x.classList.remove("active"));b.classList.add("active");
+    Object.values(panels).forEach(p=>p.classList.remove("active"));
+    panels[b.dataset.ex].classList.add("active");
+    if(b.dataset.ex==="atlas")animateAtlas();
+  });
+
+  /* 吉祥密码解码器 */
+  const symbols=[
+    {g:"鱼",h:"余",t:"鱼 · 连年有余",d:"鱼与「余」同音。画中常绘娃娃怀抱大鲤鱼，配以莲花，取「莲年有余」之意，是杨柳青最经典的吉祥题材。",c:"常见组合：娃娃 + 鲤鱼 + 莲花（《莲年余利》）"},
+    {g:"莲",h:"连",t:"莲 · 连年有余",d:"莲与「连」同音；莲蓬多子，又寓多子多孙，与鱼组合成「连年有余」，与娃娃组合成「连生贵子」。",c:"常见组合：莲 + 鱼、莲 + 娃娃"},
+    {g:"蝠",h:"福",t:"蝠 · 福临门",d:"蝙蝠的「蝠」与「福」同音，五只蝙蝠即「五福临门」，常与寿桃、铜钱等组合。",c:"常见组合：五蝠捧寿、蝠 + 桃"},
+    {g:"鹿",h:"禄",t:"鹿 · 福禄寿",d:"鹿与「禄」同音，象征俸禄功名，常与寿星、蝙蝠同框，组成「福禄寿」。"},
+    {g:"牡丹",h:"富贵",t:"牡丹 · 花开富贵",d:"牡丹为花中之王，象征富贵；常与白头翁、猫蝶等组合，寓富贵长寿。"},
+    {g:"桃",h:"寿",t:"桃 · 寿比南山",d:"寿桃取蟠桃意象，寓意长寿；常与「福」「禄」组合，用于祝寿题材。"},
+    {g:"榴",h:"多子",t:"石榴 · 榴开百子",d:"石榴籽多，寓多子多孙，是婴戏、婚庆题材常见元素。"},
+    {g:"葫",h:"福禄",t:"葫芦 · 福禄万代",d:"「葫芦」谐音「福禄」，藤蔓绵长又寓子孙万代，也常作神仙法器。"},
+    {g:"磬",h:"吉庆",t:"戟 · 磬 · 吉庆有余",d:"戟谐「吉」、磬谐「庆」，组合「吉庆有余」，常与鱼同画。"},
+    {g:"猫",h:"耄耋",t:"猫 · 蝶 · 耄耋",d:"猫谐「耄」、蝶谐「耋」，猫蝶图寓高寿，是祝寿题材的雅致说法。"},
+    {g:"狮",h:"事事",t:"双狮 · 事事如意",d:"狮谐「事」，双狮即「事事如意」，也常见于门画与节庆装饰。"},
+    {g:"鹊",h:"喜上眉梢",t:"喜鹊 · 梅 · 喜上眉梢",d:"喜鹊寓「喜」，梅谐「眉」，喜鹊登梅即「喜上眉梢」。"}
+  ];
+  const sg=$("#symbolGrid"),sd=$("#symbolDetail");
+  const gname={鱼:"鲤鱼",莲:"莲花",蝠:"蝙蝠",鹿:"瑞鹿",牡丹:"牡丹",桃:"寿桃",榴:"石榴",葫:"葫芦",磬:"戟·磬",猫:"猫·蝶",狮:"双狮",鹊:"喜鹊"};
+  sg.innerHTML=symbols.map((s,i)=>`<button class="symbol-tile" data-i="${i}">
+    <span class="glyph">${s.g}</span><span class="homophone">谐 · ${s.h}</span><b>${gname[s.g]||s.h}</b></button>`).join("");
+  function showSym(i){
+    const s=symbols[i];
+    sg.querySelectorAll(".symbol-tile").forEach((b,j)=>b.classList.toggle("active",j===i));
+    sd.innerHTML=`<h3>${s.t}</h3><span class="hom">谐音 · ${s.h}</span><p>${s.d}</p>${s.c?`<div class="combo">${s.c}</div>`:""}`;
+  }
+  sg.querySelectorAll(".symbol-tile").forEach(b=>b.onclick=()=>showSym(+b.dataset.i));
+  if(symbols.length)showSym(0);
+
+  /* 数据看板：图鉴题材分布 */
+  function drawCats(){
+    const cats={};works.forEach(w=>cats[w.cat]=(cats[w.cat]||0)+1);
+    const total=works.length,max=Math.max.apply(null,Object.values(cats));
+    const order=Object.keys(cats).sort((a,b)=>cats[b]-cats[a]);
+    $("#catBars").innerHTML=order.map(c=>`<div class="bar-row"><span>${c}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${(cats[c]/max*100).toFixed(0)}%"></div></div>
+      <span class="bar-num">${cats[c]} 件</span></div>`).join("")+
+      `<div class="bar-row"><span style="color:var(--muted);font-size:11px">合计</span>
+      <div class="bar-track" style="background:transparent"></div><span class="bar-num">${total} 件</span></div>`;
+  }
+  drawCats();
+
+  /* 年俗空间 */
+  const spaces={
+    door:{en:"DOOR · 一年之门",t:"门画",d:"贴于院门与房门，多为成对张贴。门神有捉鬼驱邪的钟馗、手持兵器的武将（秦琼·尉迟恭、关公·张飞等），也有财神与门童。一左一右，取驱邪纳福、守护家宅之意。",tags:["钟馗","秦琼·尉迟恭","关公·张飞","财神","门童"]},
+    center:{en:"CENTER · 一室之眼",t:"中堂",d:"悬于厅堂正中，多为大幅吉庆题材或故事人物，如《莲年有余》《福缘善庆》《庆赏元宵》，是全家的视觉中心与祈愿所在。",tags:["莲年有余","福缘善庆","庆赏元宵"]},
+    window:{en:"WINDOW · 窗边春色",t:"窗旁画",d:"贴于窗旁或窗顶的竖幅小画，题材多为娃娃、仕女、花卉；因形制窄长、随窗而设，故称「窗旁画」。",tags:["美人戏婴","仕女","花卉"]},
+    kang:{en:"KANG · 炕上吉祥",t:"炕头画",d:"北方民居的炕头墙面常贴年画，老人孩子抬头可见；题材多为祈福纳吉的娃娃与吉庆图案，如《连生贵子》《五子夺莲》。",tags:["连生贵子","五子夺莲","娃娃"]},
+    stove:{en:"STOVE · 一家之火",t:"灶王",d:"贴在灶台附近，腊月二十三「送灶」、除夕「接灶」，是年俗中最具仪式感的一张年画，寄托「上天言好事，下界保平安」的朴素愿望。",tags:["灶王爷","送灶","接灶"]},
+    side:{en:"SIDE · 成组陈列",t:"条屏",d:"成组悬挂的竖条画，如四季花卉、四时山水或戏曲故事，讲究对称与成套，常见于厅堂两侧。",tags:["四时花卉","四时山水","戏曲故事"]}
+  };
+  function showSpace(key){
+    const s=spaces[key];if(!s)return;
+    $$("#spaceDiagram .spot").forEach(g=>g.classList.toggle("active",g.getAttribute("data-space")===key));
+    $("#spaceDetail").innerHTML=`<div class="kicker">${s.en}</div><h3>${s.t}</h3><p>${s.d}</p>
+      <div class="space-tags">${s.tags.map(t=>`<span>${t}</span>`).join("")}</div>`;
+  }
+  $$("#spaceDiagram .spot").forEach(g=>{
+    const go=()=>showSpace(g.getAttribute("data-space"));
+    g.addEventListener("click",go);
+    g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});
+  });
+  showSpace("door");
+})();
 
 observe();
 })();
