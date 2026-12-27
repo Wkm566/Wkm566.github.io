@@ -1,0 +1,1251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1e1512">
+<meta name="description" content="云上杨柳青——木版年画数字文化展厅。以数字设计重新打开杨柳青木版年画的文化世界：历史脉络、数字图鉴、分版套印、影像与互动体验。">
+<title>云上杨柳青｜木版年画数字文化展厅</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4edde;--paper2:#ece0c6;--card:#fbf6ea;--ink:#2b241f;--muted:#7e6f5b;
+  --red:#9c2f26;--red-deep:#7c211b;--gold:#b08a4c;--gold-soft:#d3b57e;
+  --jade:#486a5b;--dark:#1d1411;--dark2:#291c16;--line:rgba(96,68,42,.18);
+  --shadow:0 24px 70px rgba(56,34,20,.14);--serif:"Noto Serif SC",serif;--brush:"Ma Shan Zheng",cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);overflow-x:hidden;
+  background-image:radial-gradient(rgba(150,110,60,.07) .8px,transparent .8px);background-size:7px 7px}
+::selection{background:var(--red);color:#f8ecd4}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
+img,svg{display:block}
+.wrap{width:min(1200px,calc(100% - 48px));margin-inline:auto}
+/* ---------- Loader ---------- */
+#loader{position:fixed;inset:0;z-index:200;background:var(--dark);display:grid;place-items:center;
+  transition:opacity .7s ease,visibility .7s}
+#loader.done{opacity:0;visibility:hidden}
+.loader-inner{text-align:center;color:#e9d9b8}
+.loader-seal{width:84px;height:84px;margin:0 auto 26px;background:var(--red);border:1px solid var(--gold-soft);
+  outline:1px solid rgba(211,181,126,.4);outline-offset:6px;display:grid;place-items:center;
+  font-family:var(--brush);font-size:52px;color:#f7e7c6;animation:sealIn 1s cubic-bezier(.2,.9,.3,1.2) both}
+.loader-inner p{letter-spacing:.55em;font-size:13px;text-indent:.55em;opacity:.85}
+.loader-inner small{display:block;margin-top:10px;font-size:10px;letter-spacing:.3em;color:#9b8567}
+.loader-bar{width:180px;height:1px;background:rgba(211,181,126,.2);margin:26px auto 0;overflow:hidden}
+.loader-bar i{display:block;height:100%;width:100%;background:var(--gold-soft);transform-origin:left;
+  animation:loadBar 1.3s ease both}
+@keyframes sealIn{from{transform:scale(1.7) rotate(-8deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+@keyframes loadBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* ---------- Progress / Nav ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:120;
+  background:linear-gradient(90deg,var(--red),var(--gold-soft))}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .4s,box-shadow .4s,border-color .4s;
+  border-bottom:1px solid transparent}
+.nav.scrolled{background:rgba(244,237,222,.9);backdrop-filter:blur(16px);border-color:var(--line)}
+.navin{height:80px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:13px;font-weight:800;letter-spacing:.1em;font-size:17px}
+.seal{flex:none;width:42px;height:42px;background:var(--red);color:#f8e9ca;display:grid;place-items:center;
+  font-family:var(--brush);font-size:25px;border:1px solid var(--gold);outline:1px solid var(--red);outline-offset:3px;
+  transition:transform .4s}
+.brand:hover .seal{transform:rotate(-6deg)}
+.brand small{display:block;font-size:9px;letter-spacing:.24em;color:var(--muted);font-weight:400;margin-top:3px}
+.links{display:flex;gap:26px;font-size:13px;color:#5d5142;align-items:center}
+.links a{position:relative;padding:6px 0;transition:color .25s}
+.links a:after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--red);
+  transform:scaleX(0);transform-origin:right;transition:transform .35s}
+.links a:hover,.links a.active{color:var(--red)}
+.links a:hover:after,.links a.active:after{transform:scaleX(1);transform-origin:left}
+.nav-cta{border:1px solid var(--red);color:var(--red)!important;padding:9px 16px!important;font-size:12px;letter-spacing:.1em}
+.nav-cta:after{display:none}
+.nav-cta:hover{background:var(--red);color:#f8ecd4!important}
+.menu{display:none;font-size:25px;line-height:1}
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100vh;display:grid;grid-template-columns:1.04fr .96fr;align-items:center;
+  gap:44px;padding:150px 0 90px}
+.hero-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hero-bg .halo{position:absolute;width:640px;height:640px;border-radius:50%;right:-160px;top:-140px;
+  background:radial-gradient(circle,rgba(176,138,76,.16),transparent 65%)}
+.hero-bg .halo2{left:-220px;right:auto;top:auto;bottom:-260px;background:radial-gradient(circle,rgba(156,47,38,.09),transparent 65%)}
+.hero-vertical{position:absolute;left:-88px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;
+  font-size:12px;letter-spacing:.6em;color:rgba(126,111,91,.55)}
+@media(max-width:1500px){.hero-vertical{display:none}}
+#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.3em;color:var(--red);font-weight:600}
+.eyebrow:before{content:"";width:34px;height:1px;background:var(--red)}
+.hero h1{font-size:clamp(48px,6.6vw,88px);line-height:1.18;letter-spacing:.06em;font-weight:900;margin:26px 0 24px}
+.hero h1 .brush{font-family:var(--brush);font-weight:400;color:var(--red);position:relative;display:inline-block}
+.hero h1 .brush:after{content:"";position:absolute;left:2%;bottom:6px;width:96%;height:10px;
+  background:linear-gradient(90deg,rgba(176,138,76,.35),rgba(176,138,76,0));z-index:-1}
+.hero-desc{line-height:2.15;color:#6a5c49;max-width:480px;font-size:15px}
+.actions{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:15px 28px;font-size:13px;
+  letter-spacing:.12em;border:1px solid var(--red);background:var(--red);color:#fdf3df;
+  transition:transform .3s,box-shadow .3s,background .3s,color .3s;overflow:hidden}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(156,47,38,.28)}
+.btn.ghost{background:transparent;color:var(--red)}
+.btn.ghost:hover{background:rgba(156,47,38,.07);box-shadow:none}
+.hero-stats{display:flex;gap:38px;margin-top:52px;flex-wrap:wrap}
+.hstat b{font-size:27px;font-weight:700;color:var(--ink)}
+.hstat b i{font-style:normal;color:var(--gold);font-size:16px;margin-left:3px}
+.hstat span{display:block;font-size:11px;color:var(--muted);letter-spacing:.14em;margin-top:5px}
+.hero-art{position:relative;display:grid;place-items:center;min-height:560px}
+.art-frame{position:relative;width:min(430px,92%);background:#ead9b8;border:1px solid var(--gold);
+  padding:16px;box-shadow:26px 30px 0 rgba(156,47,38,.08),var(--shadow);transform:rotate(1.6deg);
+  transition:transform .2s ease-out;will-change:transform}
+.art-inner{position:relative;border:1px solid rgba(150,110,60,.55);background:linear-gradient(150deg,#f3e3c2,#dfc491);
+  overflow:hidden}
+.art-inner:before{content:"";position:absolute;inset:12px;border:1px solid rgba(150,110,60,.45);pointer-events:none;z-index:2}
+.art-inner svg{width:100%;height:auto}
+.art-corner{position:absolute;width:26px;height:26px;border:2px solid var(--gold);z-index:3}
+.art-corner.tl{top:6px;left:6px;border-right:0;border-bottom:0}
+.art-corner.br{bottom:6px;right:6px;border-left:0;border-top:0}
+.stamp{position:absolute;right:-16px;bottom:56px;background:var(--red);color:#f6e6c5;padding:14px 10px;
+  writing-mode:vertical-rl;letter-spacing:.22em;font-family:var(--brush);font-size:23px;
+  box-shadow:5px 5px 0 rgba(60,25,20,.85);z-index:4;transform:rotate(-3deg)}
+.orbit{position:absolute;left:-40px;top:34px;width:120px;height:120px;border:1px dashed rgba(156,47,38,.4);
+  border-radius:50%;display:grid;place-items:center;animation:spin 26s linear infinite}
+.orbit span{font-family:var(--brush);color:var(--red);font-size:30px;animation:spin 26s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scroll-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;
+  align-items:center;gap:10px;font-size:10px;letter-spacing:.4em;color:var(--muted)}
+.scroll-hint i{width:1px;height:44px;background:linear-gradient(var(--gold),transparent);display:block;
+  animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}
+  55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+/* ---------- Marquee ---------- */
+.marquee{background:var(--red);color:#f3dfb6;overflow:hidden;padding:16px 0;border-block:1px solid var(--red-deep)}
+.marquee-track{display:flex;gap:0;width:max-content;animation:marquee 32s linear infinite}
+.marquee-track span{font-family:var(--brush);font-size:22px;letter-spacing:.2em;white-space:nowrap;padding:0 26px;
+  display:flex;align-items:center;gap:52px}
+.marquee-track span:after{content:"❖";font-size:12px;color:var(--gold-soft)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+/* ---------- Sections ---------- */
+.section{padding:110px 0;position:relative;border-top:1px solid var(--line)}
+.section.dark{background:var(--dark);color:#eee0c6;border-top:0}
+.section.dark2{background:var(--dark2)}
+.kicker{font-size:11px;letter-spacing:.34em;color:var(--gold);display:flex;align-items:center;gap:12px}
+.kicker:before{content:"";width:26px;height:1px;background:var(--gold)}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:52px}
+h2{font-size:clamp(30px,4vw,46px);font-weight:700;letter-spacing:.08em;margin-top:16px;line-height:1.35}
+.section-head>p{max-width:400px;color:var(--muted);font-size:13px;line-height:2}
+.dark .section-head>p{color:#b3a18a}
+/* Story */
+.intro-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:64px;align-items:start}
+.intro-copy{font-size:15px;line-height:2.3;color:#63563f}
+.intro-copy p+p{margin-top:18px}
+.quote{font-family:var(--brush);font-size:32px;color:var(--red);line-height:1.6;border-left:3px solid var(--gold);
+  padding-left:22px;margin:30px 0}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.fact{border:1px solid var(--line);padding:26px 24px;background:rgba(255,250,238,.6);transition:transform .3s,box-shadow .3s}
+.fact:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.fact b{display:block;color:var(--red);font-size:23px;margin-bottom:10px;font-family:var(--brush);font-weight:400}
+.fact span{font-size:12px;color:var(--muted);line-height:1.9}
+.counters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:64px}
+.counter{border-top:2px solid var(--gold);padding-top:22px;text-align:left}
+.counter b{font-size:clamp(34px,4vw,52px);font-weight:900;color:var(--ink);letter-spacing:.02em}
+.counter b em{font-style:normal;font-size:.45em;color:var(--gold);margin-left:6px;font-weight:500}
+.counter span{display:block;font-size:12px;color:var(--muted);margin-top:8px;letter-spacing:.12em}
+/* Timeline */
+.timeline{margin-top:74px;position:relative;padding-left:34px}
+.timeline:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:1px;
+  background:linear-gradient(var(--gold),var(--red),var(--gold))}
+.tl-item{position:relative;padding:0 0 42px 26px;max-width:820px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item:before{content:"";position:absolute;left:-31px;top:9px;width:11px;height:11px;background:var(--paper);
+  border:2px solid var(--red);transform:rotate(45deg)}
+.tl-era{font-size:12px;letter-spacing:.24em;color:var(--gold);font-weight:600}
+.tl-item h3{font-size:21px;margin:10px 0;letter-spacing:.06em}
+.tl-item p{font-size:13.5px;line-height:2.1;color:var(--muted)}
+/* Gallery */
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:34px}
+.chip{border:1px solid var(--line);padding:10px 18px;font-size:12px;color:#6b5b4c;letter-spacing:.08em;
+  transition:.25s;background:transparent}
+.chip:hover{border-color:var(--red);color:var(--red)}
+.chip.active{background:var(--red);color:#fff4df;border-color:var(--red)}
+.search{margin-left:auto;border:1px solid var(--line);background:var(--card);padding:11px 16px;min-width:230px;
+  outline:none;font-family:var(--serif);font-size:13px;color:var(--ink);transition:border-color .3s}
+.search:focus{border-color:var(--gold)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.work{background:var(--card);border:1px solid var(--line);padding:14px;cursor:pointer;
+  transition:transform .35s,box-shadow .35s;position:relative}
+.work:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+.workart{aspect-ratio:4/3.2;background:#efe2c2;overflow:hidden;position:relative;border:1px solid rgba(150,110,60,.25)}
+.workart svg{width:100%;height:100%;transition:transform .6s}
+.work:hover .workart svg{transform:scale(1.05)}
+.workart img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10px;
+  background:linear-gradient(150deg,#f3e7cb,#e6d3ab);transition:transform .6s;z-index:1}
+.work:hover .workart img{transform:scale(1.04)}
+.badge{position:absolute;top:10px;left:10px;z-index:2;background:rgba(29,20,17,.8);color:#e9c98d;
+  font-size:10px;padding:4px 9px;letter-spacing:.16em}
+.src-link{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:12px;color:var(--red);
+  border-bottom:1px solid var(--gold);padding-bottom:4px;letter-spacing:.06em}
+.src-link:hover{color:var(--red-deep)}
+.museum-line{display:block;font-size:12px;color:var(--gold);letter-spacing:.12em;margin:10px 0;line-height:1.9}
+.modalart{position:relative}
+.modalart img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14px;
+  background:linear-gradient(150deg,#f3e7cb,#e6d3ab)}
+.sources-note{margin-top:36px;border:1px dashed var(--line);padding:20px 24px;font-size:12px;line-height:2.1;
+  color:var(--muted);background:rgba(255,250,238,.5)}
+.sources-note b{color:var(--red);letter-spacing:.08em}
+.workmeta{padding:18px 6px 8px}
+.workmeta small{color:var(--red);letter-spacing:.18em;font-size:11px}
+.workmeta h3{font-size:20px;margin:8px 0;letter-spacing:.06em}
+.workmeta p{font-size:12px;color:var(--muted);line-height:1.9}
+.tag{display:inline-block;font-size:10px;border:1px solid #c8b48e;padding:4px 9px;margin-top:14px;color:#8a7150;
+  letter-spacing:.1em}
+.empty{grid-column:1/-1;text-align:center;padding:70px 0;color:var(--muted);font-size:14px;letter-spacing:.2em}
+/* Process */
+.process{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;counter-reset:step}
+.step{border:1px solid rgba(176,138,76,.35);padding:26px 20px;min-height:200px;background:rgba(255,255,255,.03);
+  text-align:left;transition:.3s;position:relative}
+.step:after{content:"";position:absolute;left:20px;right:20px;bottom:0;height:2px;background:var(--gold-soft);
+  transform:scaleX(0);transition:transform .4s;transform-origin:left}
+.step.active:after,.step:hover:after{transform:scaleX(1)}
+.step.active,.step:hover{background:#f0e2c6;color:#38261f;transform:translateY(-6px)}
+.step .num{font-family:var(--brush);font-size:40px;color:var(--gold-soft);line-height:1}
+.step.active .num,.step:hover .num{color:var(--red)}
+.step h3{font-size:17px;margin:16px 0 10px;letter-spacing:.1em}
+.step p{font-size:12px;line-height:1.9;opacity:.72}
+.process-detail{margin-top:26px;border-left:2px solid var(--gold);padding:24px 30px;background:rgba(255,255,255,.04);
+  line-height:2.2;font-size:14px;color:#d9c9ae;min-height:96px;transition:opacity .3s}
+.process-detail b{color:var(--gold-soft);letter-spacing:.1em}
+/* Print studio */
+.studio{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.plate-stage{position:relative;background:#efe0bd;border:1px solid var(--gold);padding:18px;
+  box-shadow:20px 22px 0 rgba(176,138,76,.12)}
+.plate-stage svg{width:100%;height:auto;background:#f2e5c6}
+.plate-layer{transition:opacity .55s ease}
+.plate-controls h3{font-size:24px;letter-spacing:.08em;margin-bottom:14px}
+.plate-controls>p{font-size:13.5px;line-height:2.1;color:var(--muted);margin-bottom:26px}
+.plate-list{display:grid;gap:12px}
+.plate{display:flex;align-items:center;gap:16px;border:1px solid var(--line);background:var(--card);
+  padding:15px 18px;text-align:left;transition:.3s;width:100%}
+.plate:hover{border-color:var(--gold)}
+.plate .dot{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid rgba(0,0,0,.2);
+  display:grid;place-items:center;font-size:12px;color:#fff;opacity:.35;transition:.3s}
+.plate.on .dot{opacity:1;box-shadow:0 0 0 4px rgba(176,138,76,.18)}
+.plate b{font-size:15px;letter-spacing:.08em;display:block}
+.plate small{font-size:11px;color:var(--muted);display:block;margin-top:4px}
+.plate .state{margin-left:auto;font-size:11px;letter-spacing:.2em;color:var(--muted)}
+.plate.on .state{color:var(--red)}
+.studio-actions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+/* Film */
+.video-panel{display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:start}
+.video-box{aspect-ratio:16/9;background:linear-gradient(135deg,#160f0d,#553823);border:8px solid #e8d8b8;
+  outline:1px solid var(--gold);display:grid;place-items:center;position:relative;overflow:hidden}
+.video-box:before{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(135deg,transparent 0 18px,rgba(255,255,255,.03) 19px 20px)}
+.play{width:76px;height:76px;border-radius:50%;border:1px solid #d7b77a;color:#f2dfb9;background:rgba(255,255,255,.08);
+  font-size:24px;display:grid;place-items:center;z-index:1;transition:.3s}
+.play:hover{background:var(--red);transform:scale(1.08)}
+.video-label{position:absolute;bottom:16px;left:20px;color:#ead9b8;font-size:11px;letter-spacing:.24em;z-index:1}
+.video-copy p{font-size:14px;line-height:2.15;color:#cbbba1}
+.note{font-size:11px;color:#9b8a72;line-height:1.9}
+.upload{display:inline-block;margin-top:16px;color:#e9c98d;border-bottom:1px solid var(--gold);font-size:12px;
+  cursor:pointer;padding-bottom:3px;letter-spacing:.1em}
+.storyboard{display:grid;gap:10px;margin-top:26px}
+.shot{display:flex;gap:18px;border:1px solid rgba(176,138,76,.3);padding:14px 18px;align-items:baseline;
+  transition:background .3s}
+.shot:hover{background:rgba(255,255,255,.04)}
+.shot time{flex:none;font-size:11px;color:var(--gold-soft);letter-spacing:.1em;font-variant-numeric:tabular-nums}
+.shot b{font-size:13px;letter-spacing:.08em;color:#ecdcbd}
+.shot span{font-size:12px;color:#a3937c;line-height:1.8}
+/* Experience */
+.digital-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.digital-card{padding:36px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
+.digital-card .big{position:absolute;right:18px;top:2px;font-family:var(--brush);font-size:120px;
+  color:rgba(176,138,76,.14);line-height:1;pointer-events:none}
+.digital-card h3{margin:6px 0 12px;font-size:22px;letter-spacing:.08em}
+.digital-card>p{font-size:13px;line-height:2;color:var(--muted);max-width:440px}
+.color-demo{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.swatch{width:40px;height:40px;border:2px solid #fff;outline:1px solid #b7a487;cursor:pointer;
+  transition:transform .25s,outline-color .25s}
+.swatch:hover{transform:translateY(-4px)}
+.swatch.active{outline:2px solid var(--red);transform:translateY(-4px)}
+.color-canvas{margin-top:22px;border:1px solid var(--line);padding:20px;background:#f0e3c8;display:flex;
+  align-items:center;gap:24px}
+.mini-print{width:150px;flex:none;background:#e5d0a7;display:grid;place-items:center;border:1px solid #9e8050}
+.mini-print svg{width:100%;height:auto}
+.color-info{font-size:12px;color:#6b5b4c;line-height:2}
+.color-info b{display:block;font-size:16px;color:var(--red);letter-spacing:.2em;font-family:var(--brush);font-weight:400}
+.quiz-progress{display:flex;gap:6px;margin:20px 0 6px}
+.quiz-progress i{height:3px;flex:1;background:rgba(176,138,76,.25);transition:background .3s}
+.quiz-progress i.done{background:var(--red)}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.quiz-options button{padding:13px 16px;border:1px solid #c8b48e;color:#5d4c38;font-size:13px;text-align:left;
+  transition:.25s;line-height:1.7}
+.quiz-options button:hover:not(:disabled){background:var(--red);color:#fff4df;border-color:var(--red)}
+.quiz-options button.right{background:var(--jade);color:#f2ecd9;border-color:var(--jade)}
+.quiz-options button.wrong{background:#b9a58a;color:#fff;border-color:#b9a58a}
+.quiz-result{font-size:13px;color:#8a6a35;min-height:26px;line-height:1.9}
+.quiz-final{text-align:center;padding:16px 0}
+.quiz-final .grade{font-family:var(--brush);font-size:44px;color:var(--red);display:block;margin:12px 0}
+/* Statement */
+.values{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.value{border:1px solid rgba(176,138,76,.3);padding:30px 24px;background:rgba(255,255,255,.03);transition:.3s}
+.value:hover{background:rgba(255,255,255,.06);transform:translateY(-5px)}
+.value .v-num{font-size:12px;color:var(--gold-soft);letter-spacing:.2em}
+.value b{display:block;font-size:19px;margin:16px 0 12px;letter-spacing:.1em;color:#f0e0bf}
+.value span{font-size:12px;line-height:2;color:#a8967c}
+.statement-copy{max-width:820px;font-size:15px;line-height:2.3;color:#cfc0a7}
+/* Footer */
+footer{background:#150e0b;color:#b7a58a;padding:70px 0 34px}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1.2fr;gap:44px;padding-bottom:44px;
+  border-bottom:1px solid rgba(176,138,76,.2)}
+.foot-grid h4{font-size:13px;letter-spacing:.24em;color:#e3cd9f;margin-bottom:20px;font-weight:600}
+.foot-grid a{display:block;font-size:12px;line-height:2.4;color:#a08d70;transition:color .25s}
+.foot-grid a:hover{color:#e9c98d}
+.foot-grid p{font-size:11px;line-height:2.2;color:#8d7a60}
+.foot-brand{display:flex;align-items:center;gap:13px;font-weight:800;letter-spacing:.1em;font-size:18px;color:#ecdcbd}
+.foot-brand small{display:block;font-size:9px;letter-spacing:.22em;color:#8d7a60;font-weight:400;margin-top:4px}
+.foot-bottom{display:flex;justify-content:space-between;gap:20px;padding-top:26px;font-size:11px;color:#7c6a52;
+  letter-spacing:.08em;flex-wrap:wrap}
+/* Modal / misc */
+.modal{position:fixed;inset:0;background:rgba(20,12,9,.86);backdrop-filter:blur(6px);z-index:150;display:none;
+  place-items:center;padding:24px}
+.modal.show{display:grid}
+.modalbox{width:min(860px,100%);max-height:90vh;overflow:auto;background:var(--paper);padding:26px;position:relative;
+  display:grid;grid-template-columns:1fr 1fr;gap:30px;animation:modalIn .35s ease both}
+@keyframes modalIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.modalbox .close{position:absolute;right:14px;top:10px;font-size:30px;color:var(--muted);z-index:2;transition:color .25s}
+.modalbox .close:hover{color:var(--red)}
+.modalart{background:#e7d4af;min-height:360px;display:grid;place-items:center;border:1px solid var(--gold)}
+.modalart svg{width:100%;height:100%}
+.modaltext{padding:34px 8px}
+.modaltext h2{font-size:32px;margin:14px 0 6px}
+.modaltext .sealtext{color:var(--red);font-family:var(--brush);font-size:25px;letter-spacing:.14em}
+.modaltext p{line-height:2.2;color:#65594b;font-size:14px;margin-top:18px}
+.modaltext .note{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
+#toTop{position:fixed;right:26px;bottom:26px;width:48px;height:48px;border:1px solid var(--gold);background:var(--dark);
+  color:var(--gold-soft);font-size:18px;z-index:90;opacity:0;visibility:hidden;transition:.35s;display:grid;place-items:center}
+#toTop.show{opacity:1;visibility:visible}
+#toTop:hover{background:var(--red);color:#f8ecd4;border-color:var(--red)}
+/* Reveal */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.3,1)}
+.reveal.visible{opacity:1;transform:none}
+.reveal-d1{transition-delay:.08s}.reveal-d2{transition-delay:.16s}.reveal-d3{transition-delay:.24s}
+/* Responsive */
+@media(max-width:1020px){
+  .links{gap:18px;font-size:12px}
+  .process{grid-template-columns:repeat(3,1fr)}
+  .values{grid-template-columns:repeat(2,1fr)}
+  .studio{gap:36px}
+}
+@media(max-width:840px){
+  .links{display:none;position:absolute;top:80px;left:0;right:0;background:var(--paper);padding:26px;
+    flex-direction:column;align-items:flex-start;gap:18px;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+  .links.open{display:flex}
+  .menu{display:block}
+  .hero{grid-template-columns:1fr;padding-top:130px;gap:60px}
+  .hero-art{min-height:0}
+  .hero-vertical{display:none}
+  .intro-grid,.video-panel,.studio{grid-template-columns:1fr}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .section-head{display:block}
+  .section-head>p{margin-top:16px;max-width:100%}
+  .counters{grid-template-columns:repeat(2,1fr);gap:30px 14px}
+  .digital-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr;gap:34px}
+  .scroll-hint{display:none}
+}
+@media(max-width:540px){
+  .wrap{width:calc(100% - 32px)}
+  .section{padding:80px 0}
+  .gallery{gap:12px}
+  .work{padding:8px}
+  .workmeta h3{font-size:16px}
+  .workmeta p{font-size:11px}
+  .process{grid-template-columns:repeat(2,1fr)}
+  .quiz-options{grid-template-columns:1fr}
+  .modalbox{grid-template-columns:1fr;padding:16px}
+  .modalart{min-height:280px}
+  .search{width:100%;margin-left:0}
+  .color-canvas{flex-direction:column;align-items:flex-start}
+  .stamp{right:-6px;font-size:19px}
+  .orbit{display:none}
+  .hero-stats{gap:24px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="loader-inner">
+  <div class="loader-seal">杨</div>
+  <p>云上杨柳青</p>
+  <small>YANG LIU QING · DIGITAL MUSEUM</small>
+  <div class="loader-bar"><i></i></div>
+</div></div>
+
+<div id="progress"></div>
+
+<nav class="nav" id="nav"><div class="wrap navin">
+  <a class="brand" href="#home"><span class="seal">杨</span><span>云上杨柳青<small>YANG LIU QING · DIGITAL MUSEUM</small></span></a>
+  <button class="menu" id="menu" aria-label="打开菜单">☰</button>
+  <div class="links" id="links">
+    <a href="#story">文化溯源</a>
+    <a href="#gallery">数字图鉴</a>
+    <a href="#craft">制作工艺</a>
+    <a href="#studio">套色工坊</a>
+    <a href="#film">影像展厅</a>
+    <a href="#experience">互动体验</a>
+    <a href="#gallery" class="nav-cta">开启展览 ↗</a>
+  </div>
+</div></nav>
+
+<main id="home">
+<!-- ================= HERO ================= -->
+<section class="wrap hero">
+  <div class="hero-bg">
+    <div class="halo"></div><div class="halo halo2"></div>
+    <canvas id="dust"></canvas>
+  </div>
+  <div class="hero-vertical">杨柳青木版年画 · 国家级非物质文化遗产</div>
+  <div>
+    <div class="eyebrow">INTANGIBLE CULTURAL HERITAGE · DIGITAL STORYTELLING</div>
+    <h1>一纸千年<br><span class="brush">刻印新生</span></h1>
+    <p class="hero-desc">以数字设计为媒介，重新打开杨柳青木版年画的文化世界。从一方木版、一抹颜色，到一幅承载吉祥寓意的年画——让传统技艺在当代语境中被看见、被理解、被传播。</p>
+    <div class="actions">
+      <a class="btn" href="#gallery">开启数字展览 ↗</a>
+      <a class="btn ghost" href="#studio">体验分版套印</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><b>约 400<i>年</i></b><span>运河畔的年画传承</span></div>
+      <div class="hstat"><b>2006<i>年</i></b><span>列入国家级非遗名录</span></div>
+      <div class="hstat"><b>9<i>件</i></b><span>真实馆藏数字展品</span></div>
+    </div>
+  </div>
+  <div class="hero-art">
+    <div class="orbit"><span>福</span></div>
+    <div class="art-frame" id="artFrame">
+      <div class="art-inner">
+        <i class="art-corner tl"></i><i class="art-corner br"></i>
+        <!-- 连年有余 · 娃娃抱鱼概念图 -->
+        <svg viewBox="0 0 440 540" role="img" aria-label="杨柳青年画风格概念插画：连年有余">
+          <defs>
+            <linearGradient id="fishBody" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#c65a3c"/><stop offset="1" stop-color="#9c2f26"/>
+            </linearGradient>
+            <radialGradient id="cheek"><stop offset="0" stop-color="#c4533f" stop-opacity=".8"/>
+              <stop offset="1" stop-color="#c4533f" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect x="14" y="14" width="412" height="512" fill="#efdfba"/>
+          <!-- 顶部莲花 -->
+          <g stroke="#7c4a2c" stroke-width="2.5" stroke-linejoin="round">
+            <path d="M220 108 Q196 66 220 40 Q244 66 220 108Z" fill="#c4533f"/>
+            <path d="M220 108 Q178 92 162 56 Q204 60 220 108Z" fill="#d9704f"/>
+            <path d="M220 108 Q262 92 278 56 Q236 60 220 108Z" fill="#d9704f"/>
+            <path d="M220 108 Q160 110 136 86 Q184 74 220 108Z" fill="#c4533f"/>
+            <path d="M220 108 Q280 110 304 86 Q256 74 220 108Z" fill="#c4533f"/>
+            <circle cx="220" cy="106" r="9" fill="#d9a83f"/>
+          </g>
+          <path d="M110 150 Q90 110 128 96 Q118 138 150 146Z" fill="#4f7460" stroke="#33503f" stroke-width="2.5"/>
+          <path d="M330 150 Q350 110 312 96 Q322 138 290 146Z" fill="#4f7460" stroke="#33503f" stroke-width="2.5"/>
+          <!-- 大鲤鱼 -->
+          <g stroke="#6e2b20" stroke-width="3" stroke-linejoin="round">
+            <path d="M96 400 Q60 340 108 292 Q170 238 262 250 Q346 262 366 330 Q378 380 340 412 Q280 458 180 444 Q124 436 96 400Z" fill="url(#fishBody)"/>
+            <path d="M96 400 Q52 416 44 380 Q40 348 74 340 Q60 366 84 382" fill="#b64a34"/>
+            <path d="M262 250 Q280 210 320 206 Q306 240 322 262" fill="#b64a34"/>
+            <path d="M180 444 Q190 478 240 482 Q222 452 232 440" fill="#b64a34"/>
+          </g>
+          <g fill="none" stroke="#e8bd7a" stroke-width="2.4" opacity=".85">
+            <path d="M150 300 q22 20 44 0 M194 300 q22 20 44 0 M238 300 q22 20 44 0 M282 300 q22 20 44 0"/>
+            <path d="M128 336 q22 20 44 0 M172 336 q22 20 44 0 M216 336 q22 20 44 0 M260 336 q22 20 44 0 M304 336 q22 20 44 0"/>
+            <path d="M150 372 q22 20 44 0 M194 372 q22 20 44 0 M238 372 q22 20 44 0 M282 372 q22 20 44 0"/>
+            <path d="M172 408 q22 20 44 0 M216 408 q22 20 44 0 M260 408 q22 20 44 0"/>
+          </g>
+          <circle cx="330" cy="318" r="17" fill="#f3e3c2" stroke="#6e2b20" stroke-width="3"/>
+          <circle cx="332" cy="318" r="8" fill="#2b241f"/>
+          <path d="M356 356 q14 10 4 24" fill="none" stroke="#6e2b20" stroke-width="3"/>
+          <path d="M352 344 q20 -2 24 10" fill="none" stroke="#6e2b20" stroke-width="2"/>
+          <!-- 娃娃 -->
+          <g stroke="#7c4a2c" stroke-width="3" stroke-linejoin="round">
+            <circle cx="158" cy="212" r="64" fill="#f0c99a"/>
+            <path d="M96 206 Q86 132 158 130 Q230 132 220 206 Q200 168 158 172 Q116 168 96 206Z" fill="#2b241f" stroke="none"/>
+            <circle cx="100" cy="146" r="19" fill="#2b241f" stroke="none"/>
+            <circle cx="216" cy="146" r="19" fill="#2b241f" stroke="none"/>
+            <path d="M96 148 q-14 22 6 30 M220 148 q14 22 -6 30" fill="none" stroke="#9c2f26" stroke-width="5"/>
+            <path d="M158 130 q-10 -22 6 -30 q14 12 -6 30" fill="#2b241f" stroke="none"/>
+          </g>
+          <path d="M122 208 q12 -10 24 0 M170 208 q12 -10 24 0" fill="none" stroke="#2b241f" stroke-width="4" stroke-linecap="round"/>
+          <path d="M124 188 q12 -8 24 -2 M170 186 q12 -6 24 2" fill="none" stroke="#2b241f" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="120" cy="234" rx="17" ry="12" fill="url(#cheek)"/>
+          <ellipse cx="196" cy="234" rx="17" ry="12" fill="url(#cheek)"/>
+          <path d="M144 240 q14 16 28 0" fill="none" stroke="#9c2f26" stroke-width="4" stroke-linecap="round"/>
+          <path d="M152 254 q6 5 12 0" fill="none" stroke="#9c2f26" stroke-width="2.5"/>
+          <!-- 身体与肚兜 -->
+          <path d="M104 330 Q96 272 158 268 Q220 272 212 330 L206 352 Q158 372 110 352Z" fill="#f0c99a" stroke="#7c4a2c" stroke-width="3"/>
+          <path d="M158 276 L118 300 Q112 344 158 362 Q204 344 198 300Z" fill="#9c2f26" stroke="#6e2b20" stroke-width="3"/>
+          <path d="M158 276 L118 300 M158 276 L198 300" fill="none" stroke="#d9a83f" stroke-width="4"/>
+          <circle cx="158" cy="322" r="14" fill="none" stroke="#d9a83f" stroke-width="2.5"/>
+          <path d="M150 322 q8 -12 16 0 q-8 12 -16 0Z" fill="#d9a83f"/>
+          <path d="M110 296 Q64 300 84 344 Q96 366 122 356" fill="#f0c99a" stroke="#7c4a2c" stroke-width="3"/>
+          <path d="M206 296 Q252 300 232 344 Q220 366 194 356" fill="#f0c99a" stroke="#7c4a2c" stroke-width="3"/>
+          <path d="M84 336 l14 8 M232 336 l-14 8" stroke="#d9a83f" stroke-width="5"/>
+          <!-- 水波纹 -->
+          <g fill="none" stroke="#4f7460" stroke-width="3" stroke-linecap="round" opacity=".8">
+            <path d="M56 478 q16 -12 32 0 q16 12 32 0 M136 478 q16 -12 32 0 q16 12 32 0 M216 478 q16 -12 32 0 q16 12 32 0 M296 478 q16 -12 32 0 q16 12 32 0"/>
+            <path d="M96 500 q16 -12 32 0 q16 12 32 0 M176 500 q16 -12 32 0 q16 12 32 0 M256 500 q16 -12 32 0"/>
+          </g>
+          <g fill="#9c2f26"><circle cx="66" cy="86" r="6"/><circle cx="374" cy="86" r="6"/></g>
+          <g fill="none" stroke="#b08a4c" stroke-width="2">
+            <circle cx="66" cy="66" r="5"/><circle cx="374" cy="66" r="5"/>
+            <path d="M56 100 q10 16 20 0 M364 100 q10 16 20 0"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="stamp">连年有余</div>
+  </div>
+  <div class="scroll-hint">向下探索<i></i></div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee">
+  <span>吉庆有余</span><span>花开富贵</span><span>门庭纳福</span><span>五谷丰登</span><span>和合美满</span><span>岁岁平安</span><span>金玉满堂</span><span>福寿绵长</span>
+</div></div>
+<!-- ================= 01 STORY ================= -->
+<section class="section" id="story"><div class="wrap">
+  <div class="section-head reveal">
+    <div><div class="kicker">01 / CULTURAL CONTEXT</div><h2>从民间生活中生长的艺术</h2></div>
+    <p>杨柳青木版年画产于天津西郊杨柳青镇，以木版套印与手工彩绘相结合著称。它依运河而兴，融南北审美，形成细腻明快、吉祥饱满的视觉语言。</p>
+  </div>
+  <div class="intro-grid">
+    <div class="intro-copy reveal">
+      <p>年画不仅是节令装饰，也记录着人们对团圆、丰收、平安与美好生活的朴素愿望。画面中的人物、器物、花鸟与色彩，构成了理解传统民俗的一扇窗口。</p>
+      <div class="quote">“画中有故事，色里见年俗。”</div>
+      <p>本展以「看见—理解—体验—传播」为线索，将历史脉络、代表题材与核心工艺转译为数字语言：可检索的图鉴、可拆解的色版、可参与的问答，让古老的技艺拥有新的阅读方式。</p>
+    </div>
+    <div class="facts reveal reveal-d1">
+      <div class="fact"><b>木版</b><span>以梨木刻版，形成画面轮廓与主要色块，刀法决定线条的神韵。</span></div>
+      <div class="fact"><b>套印</b><span>一色一版，多版依次套印，构成年画丰富而统一的色彩。</span></div>
+      <div class="fact"><b>手绘</b><span>开脸、晕染等局部手工彩绘，赋予人物神情与画面层次。</span></div>
+      <div class="fact"><b>民俗</b><span>吉祥寓意与日常生活共同构成题材，寄托岁时祝愿。</span></div>
+    </div>
+  </div>
+  <div class="counters reveal">
+    <div class="counter"><b><span class="count" data-to="400">0</span><em>年 · 约</em></b><span>明清以来的历史传承</span></div>
+    <div class="counter"><b><span class="count" data-to="2006">0</span><em>年</em></b><span>列入第一批国家级非遗名录</span></div>
+    <div class="counter"><b><span class="count" data-to="5">0</span><em>道</em></b><span>绘 · 刻 · 印 · 绘 · 裱核心工序</span></div>
+    <div class="counter"><b><span class="count" data-to="9">0</span><em>件</em></b><span>真实馆藏影像 · 主题图鉴</span></div>
+  </div>
+  <div class="timeline">
+    <div class="tl-item reveal"><div class="tl-era">明代 · 肇始</div><h3>运河之畔，版印初起</h3>
+      <p>杨柳青镇地处京杭大运河沿线，水陆交通便利、纸业与雕版业兴盛。明代中后期，木版年画在此逐渐兴起，成为岁时节令的民间之物。</p></div>
+    <div class="tl-item reveal"><div class="tl-era">清乾隆 · 嘉庆 · 鼎盛</div><h3>家家会点染，户户善丹青</h3>
+      <p>清代中期，杨柳青年画进入鼎盛时期，画店林立、名手辈出，作品随运河商路远销南北，并与苏州桃花坞年画并称「南桃北柳」。</p></div>
+    <div class="tl-item reveal"><div class="tl-era">近现代 · 薪火</div><h3>乱世存续，旧版重光</h3>
+      <p>时代变迁中，技艺几度沉浮。几代艺人收集旧版、整理画样、恢复传统品种，使刻印与彩绘的手艺薪火相传。</p></div>
+    <div class="tl-item reveal"><div class="tl-era">2006 · 国家级非遗</div><h3>列入名录，系统性保护</h3>
+      <p>杨柳青木版年画列入第一批国家级非物质文化遗产名录，从家族与作坊传承走向记录、研究、传习并重的系统性保护。</p></div>
+    <div class="tl-item reveal"><div class="tl-era">当代 · 数字新生</div><h3>从案头木版，到云端展厅</h3>
+      <p>数字采集、创意设计与网络传播为年画打开新入口。本站正是一次尝试：让古老纹样在屏幕上重新被看见、被理解、被分享。</p></div>
+  </div>
+</div></section>
+
+<!-- ================= 02 GALLERY ================= -->
+<section class="section" id="gallery" style="background:linear-gradient(rgba(236,224,198,.4),transparent 30%)"><div class="wrap">
+  <div class="section-head reveal">
+    <div><div class="kicker">02 / DIGITAL COLLECTION</div><h2>数字作品图鉴</h2></div>
+    <p>图鉴已接入<b>真实馆藏影像</b>：原作分藏于中国美术馆、天津博物馆、杨柳青年画馆等机构，影像经 Wikimedia Commons 以公共领域或开放授权发布。点击卡片查看馆藏信息与出处。</p>
+  </div>
+  <div class="toolbar reveal">
+    <button class="chip active" data-filter="all">全部主题</button>
+    <button class="chip" data-filter="吉祥寓意">吉祥寓意</button>
+    <button class="chip" data-filter="故事人物">故事人物</button>
+    <button class="chip" data-filter="民俗生活">民俗生活</button>
+    <input class="search" id="search" placeholder="搜索主题关键词…" aria-label="搜索作品">
+  </div>
+  <div class="gallery" id="galleryGrid"></div>
+  <div class="sources-note reveal">
+    <b>影像来源与授权说明</b> · 本图鉴九件作品均为真实馆藏或著录年画的数字影像，原始文件发布于 Wikimedia Commons：八件为公共领域（Public Domain），《美人戏婴图》为 CC BY-SA 4.0。每张卡片的详情页均附原始文件链接与授权信息，引用或二次使用时请保留出处；个别影像加载失败时，将自动回退为本站原创概念插画。互动区域的福娃、套色纹样仍为原创概念示意。
+  </div>
+</div></section>
+
+<!-- ================= 03 CRAFT ================= -->
+<section class="section dark" id="craft"><div class="wrap">
+  <div class="section-head reveal">
+    <div><div class="kicker">03 / CRAFT PROCESS</div><h2>一幅年画的诞生</h2></div>
+    <p>从画稿到成画，「半印半绘」是杨柳青年画最鲜明的工艺特征。点击工序，了解每一环节的分工与讲究。</p>
+  </div>
+  <div class="process reveal" id="process"></div>
+  <div class="process-detail reveal" id="processDetail"></div>
+</div></section>
+
+<!-- ================= 04 PRINT STUDIO ================= -->
+<section class="section" id="studio"><div class="wrap">
+  <div class="section-head reveal">
+    <div><div class="kicker">04 / COLOUR PRINTING STUDIO</div><h2>套色工坊 · 一色一版</h2></div>
+    <p>木版套印讲究「一色一版、逐版套准」。在这里亲手叠加四块色版，还原一幅「莲年有鱼」从墨线到成画的过程。</p>
+  </div>
+  <div class="studio">
+    <div class="plate-stage reveal">
+      <svg viewBox="0 0 460 460" id="plateSvg" role="img" aria-label="分版套印模拟画面">
+        <rect width="460" height="460" fill="#f2e5c6"/>
+        <rect x="14" y="14" width="432" height="432" fill="none" stroke="#b08a4c" stroke-width="1.5"/>
+        <!-- 藤黄版 -->
+        <g class="plate-layer" id="layerYellow" opacity="0">
+          <circle cx="230" cy="118" r="52" fill="#d9a83f" opacity=".9"/>
+          <path d="M118 336 L156 318 L168 352 L130 366Z" fill="#d9a83f"/>
+          <path d="M342 336 L304 318 L292 352 L330 366Z" fill="#d9a83f"/>
+          <circle cx="230" cy="262" r="10" fill="#d9a83f"/>
+          <g fill="#d9a83f"><circle cx="70" cy="70" r="8"/><circle cx="390" cy="70" r="8"/>
+            <circle cx="70" cy="390" r="8"/><circle cx="390" cy="390" r="8"/></g>
+        </g>
+        <!-- 石绿版 -->
+        <g class="plate-layer" id="layerGreen" opacity="0">
+          <path d="M60 200 Q40 120 130 108 Q150 180 96 210Z" fill="#4f7460"/>
+          <path d="M400 200 Q420 120 330 108 Q310 180 364 210Z" fill="#4f7460"/>
+          <path d="M52 400 Q140 366 230 392 Q320 418 408 388 L408 424 L52 424Z" fill="#4f7460" opacity=".85"/>
+        </g>
+        <!-- 朱红版 -->
+        <g class="plate-layer" id="layerRed" opacity="0">
+          <path d="M118 250 Q100 176 170 150 Q230 128 292 152 Q356 178 340 252 Q322 322 230 330 Q140 322 118 250Z" fill="#b64a34"/>
+          <path d="M118 250 Q76 268 66 236 Q60 208 92 198 Q80 226 104 238Z" fill="#b64a34"/>
+          <path d="M230 118 Q206 76 230 50 Q254 76 230 118Z" fill="#c4533f"/>
+          <path d="M230 118 Q188 102 172 66 Q214 70 230 118Z" fill="#d9704f"/>
+          <path d="M230 118 Q272 102 288 66 Q246 70 230 118Z" fill="#d9704f"/>
+          <path d="M230 118 Q170 120 146 96 Q194 84 230 118Z" fill="#c4533f"/>
+          <path d="M230 118 Q290 120 314 96 Q266 84 230 118Z" fill="#c4533f"/>
+        </g>
+        <!-- 墨线版 -->
+        <g class="plate-layer" id="layerInk" opacity="1" fill="none" stroke="#3a2b22" stroke-width="3" stroke-linejoin="round">
+          <path d="M118 250 Q100 176 170 150 Q230 128 292 152 Q356 178 340 252 Q322 322 230 330 Q140 322 118 250Z"/>
+          <path d="M118 250 Q76 268 66 236 Q60 208 92 198 Q80 226 104 238"/>
+          <path d="M230 118 Q206 76 230 50 Q254 76 230 118Z M230 118 Q188 102 172 66 Q214 70 230 118Z
+                   M230 118 Q272 102 288 66 Q246 70 230 118Z M230 118 Q170 120 146 96 Q194 84 230 118Z
+                   M230 118 Q290 120 314 96 Q266 84 230 118Z"/>
+          <path d="M60 200 Q40 120 130 108 Q150 180 96 210Z M400 200 Q420 120 330 108 Q310 180 364 210Z"/>
+          <path d="M52 400 Q140 366 230 392 Q320 418 408 388 M60 414 Q150 384 230 406 Q310 428 400 402"/>
+          <path d="M118 336 L156 318 L168 352 L130 366Z M342 336 L304 318 L292 352 L330 366Z"/>
+          <circle cx="300" cy="196" r="13"/><circle cx="302" cy="196" r="5" fill="#3a2b22"/>
+          <path d="M322 226 q16 8 8 24"/>
+          <path d="M170 200 q20 18 40 0 M214 186 q20 18 40 0 M160 244 q20 18 40 0 M204 230 q20 18 40 0 M248 244 q20 18 40 0 M184 280 q20 18 40 0 M228 280 q20 18 40 0"/>
+          <circle cx="230" cy="262" r="10"/>
+          <circle cx="70" cy="70" r="8"/><circle cx="390" cy="70" r="8"/>
+          <circle cx="70" cy="390" r="8"/><circle cx="390" cy="390" r="8"/>
+          <text x="230" y="452" text-anchor="middle" font-size="15" fill="#3a2b22" stroke="none" font-family="'Ma Shan Zheng',serif" letter-spacing="6">莲年有鱼 · 概念套色</text>
+        </g>
+      </svg>
+    </div>
+    <div class="plate-controls reveal reveal-d1">
+      <h3>四版成一画</h3>
+      <p>点击右侧色版，将它们逐一「印」在纸上；也可以让机器按真实工序自动套印。观察每一版如何各司其职，最终合成完整画面。</p>
+      <div class="plate-list">
+        <button class="plate on" data-layer="layerInk"><span class="dot" style="background:#3a2b22">墨</span>
+          <span><b>墨线版</b><small>骨法用笔 · 勾勒轮廓与鱼鳞纹样</small></span><span class="state">已上版</span></button>
+        <button class="plate" data-layer="layerRed"><span class="dot" style="background:#b64a34">朱</span>
+          <span><b>朱红版</b><small>鱼身与莲花 · 定画面之主调</small></span><span class="state">未上版</span></button>
+        <button class="plate" data-layer="layerGreen"><span class="dot" style="background:#4f7460">绿</span>
+          <span><b>石绿版</b><small>莲叶与水波 · 衬托吉祥生气</small></span><span class="state">未上版</span></button>
+        <button class="plate" data-layer="layerYellow"><span class="dot" style="background:#d9a83f">黄</span>
+          <span><b>藤黄版</b><small>莲心与装饰 · 点亮细节高光</small></span><span class="state">未上版</span></button>
+      </div>
+      <div class="studio-actions">
+        <button class="btn" id="autoPrint">依次套印 ▶</button>
+        <button class="btn ghost" id="resetPrint">揭起重印</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= 05 FILM ================= -->
+<section class="section dark dark2" id="film"><div class="wrap">
+  <div class="section-head reveal">
+    <div><div class="kicker">05 / VIDEO GALLERY</div><h2>影像展厅 · 让技艺被看见</h2></div>
+    <p>以短片叙事呈现木版年画的制作过程，突出镜头语言、节奏设计、字幕包装与声音氛围。</p>
+  </div>
+  <div class="video-panel">
+    <div class="reveal">
+      <div class="video-box" id="videoBox">
+        <button class="play" id="videoPlay" aria-label="播放视频">▶</button>
+        <div class="video-label">一纸千年 · 刻印新生 / 90 SEC FILM</div>
+      </div>
+      <p class="note" style="margin-top:14px">视频区为本地素材播放位。将剪映导出的 MP4 命名为 <b>yangliuqing-film.mp4</b> 放入项目的 <b>media</b> 文件夹，或点击下方「选择本地视频预览」。</p>
+      <label class="upload" for="videoFile">＋ 选择本地视频预览</label>
+      <input id="videoFile" type="file" accept="video/mp4,video/webm" hidden>
+    </div>
+    <div class="video-copy reveal reveal-d1">
+      <div class="kicker">FILM CONCEPT · 分镜脚本</div>
+      <h3 style="font-size:27px;line-height:1.6;margin:16px 0 14px;letter-spacing:.06em">从一块木版，<br>看见一门手艺。</h3>
+      <p>采用「细节特写—工艺过程—成品展示—当代传播」的叙事结构：用刻刀纹理、颜料铺展、纸张揭起等微观镜头建立质感，再以完整作品收束主题。</p>
+      <div class="storyboard">
+        <div class="shot"><time>00 – 15s</time><span><b>开场钩子</b> · 刻刀起落、木屑飞散的微距特写，环境音先行，字幕落版「一纸千年」。</span></div>
+        <div class="shot"><time>15 – 45s</time><span><b>工艺叙事</b> · 绘、刻、印、绘四组快切，套印瞬间做节奏重音，纸张揭起作为情绪高点。</span></div>
+        <div class="shot"><time>45 – 70s</time><span><b>成品展示</b> · 缓缓推近完整年画，叠加纹样细节分屏，配乐进入旋律层。</span></div>
+        <div class="shot"><time>70 – 90s</time><span><b>当代收束</b> · 画面转场至数字展厅界面，片尾落版「刻印新生」与展览信息。</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= 06 EXPERIENCE ================= -->
+<section class="section" id="experience"><div class="wrap">
+  <div class="section-head reveal">
+    <div><div class="kicker">06 / INTERACTIVE EXPERIENCE</div><h2>让传统纹样，参与当代表达</h2></div>
+    <p>通过轻量交互，让参观者从「观看者」变成「参与者」，理解传统图像的构成与色彩关系。</p>
+  </div>
+  <div class="digital-grid">
+    <div class="digital-card reveal">
+      <div class="big">染</div>
+      <div class="kicker">COLOUR LAB</div>
+      <h3>互动配色实验室</h3>
+      <p>点击色板，为福娃的肚兜与服饰切换主色，体验传统年画中高对比、重装饰的色彩表达。</p>
+      <div class="color-demo" id="swatches">
+        <button class="swatch active" style="background:#a83b32" data-color="#a83b32" data-name="朱砂红" aria-label="朱砂红"></button>
+        <button class="swatch" style="background:#315e50" data-color="#315e50" data-name="黛绿" aria-label="黛绿"></button>
+        <button class="swatch" style="background:#d49b3f" data-color="#d49b3f" data-name="藤黄" aria-label="藤黄"></button>
+        <button class="swatch" style="background:#344d78" data-color="#344d78" data-name="靛蓝" aria-label="靛蓝"></button>
+        <button class="swatch" style="background:#6d3f68" data-color="#6d3f68" data-name="紫檀" aria-label="紫檀"></button>
+      </div>
+      <div class="color-canvas">
+        <div class="mini-print">
+          <svg viewBox="0 0 160 180" id="dollSvg">
+            <rect width="160" height="180" fill="#efdfba"/>
+            <rect x="8" y="8" width="144" height="164" fill="none" stroke="#b08a4c"/>
+            <circle cx="80" cy="66" r="34" fill="#f0c99a" stroke="#7c4a2c" stroke-width="2"/>
+            <path d="M48 62 Q42 26 80 24 Q118 26 112 62 Q100 42 80 44 Q60 42 48 62Z" fill="#2b241f"/>
+            <circle cx="50" cy="32" r="9" fill="#2b241f"/><circle cx="110" cy="32" r="9" fill="#2b241f"/>
+            <path d="M64 66 q6 -5 12 0 M86 66 q6 -5 12 0" fill="none" stroke="#2b241f" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M72 82 q8 8 16 0" fill="none" stroke="#9c2f26" stroke-width="2.6" stroke-linecap="round"/>
+            <ellipse cx="58" cy="78" rx="7" ry="5" fill="#d9704f" opacity=".55"/>
+            <ellipse cx="102" cy="78" rx="7" ry="5" fill="#d9704f" opacity=".55"/>
+            <path id="dollDress" d="M44 150 Q40 106 80 102 Q120 106 116 150 Q80 166 44 150Z" fill="#a83b32" stroke="#6e2b20" stroke-width="2"/>
+            <path d="M80 104 L56 118 M80 104 L104 118" stroke="#d9a83f" stroke-width="3" fill="none"/>
+            <circle cx="80" cy="132" r="9" fill="none" stroke="#d9a83f" stroke-width="2"/>
+            <text x="80" y="166" text-anchor="middle" font-size="10" fill="#7c4a2c" font-family="'Ma Shan Zheng',serif" letter-spacing="4">福娃纳吉</text>
+          </svg>
+        </div>
+        <div class="color-info">
+          <b id="colorName">朱砂红</b>
+          <p id="colorDesc">朱砂为年画正色，热烈而不燥，多用于人物服饰与主体纹样，寓意红火吉祥。</p>
+          <p style="margin-top:10px;opacity:.75">点击左侧色板，观察服饰主色与画面气质的变化。</p>
+        </div>
+      </div>
+    </div>
+    <div class="digital-card reveal reveal-d1">
+      <div class="big">问</div>
+      <div class="kicker">KNOWLEDGE QUIZ</div>
+      <h3>五题小测 · 年画知音</h3>
+      <p>五道轻量问题检验参观成果，答完可获得专属「年画知音」印章评级，也可作为线下展览的互动入口。</p>
+      <div class="quiz-progress" id="quizProgress"><i></i><i></i><i></i><i></i><i></i></div>
+      <div id="quizArea" style="margin-top:16px;font-size:13px;color:#665b4d;line-height:2">
+        准备好了吗？点击开始，进入年画知识小测。
+      </div>
+      <button class="btn" id="startQuiz" style="margin-top:14px">开始答题 ↗</button>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= 07 STATEMENT ================= -->
+<section class="section dark" id="about"><div class="wrap">
+  <div class="section-head reveal">
+    <div><div class="kicker">07 / PROJECT STATEMENT</div><h2>让非遗内容拥有新的传播入口</h2></div>
+  </div>
+  <p class="statement-copy reveal">本项目尝试将非遗文化内容、视觉设计、视频剪辑与网页交互结合，搭建一个可持续扩展的数字展厅原型。网站不仅展示内容，也通过影像与互动降低理解门槛，让传统文化以更贴近年轻受众的方式传播——从「被保护的遗产」，成为「被使用的美学」。</p>
+  <div class="values">
+    <div class="value reveal"><div class="v-num">Ⅰ</div><b>文化内容</b><span>资料梳理、历史脉络、主题策展与文化叙事，让每一幅纹样都有出处、有故事。</span></div>
+    <div class="value reveal reveal-d1"><div class="v-num">Ⅱ</div><b>视觉设计</b><span>国风视觉系统、原创概念纹样、图鉴卡片与版式设计，构建统一的展览气质。</span></div>
+    <div class="value reveal reveal-d2"><div class="v-num">Ⅲ</div><b>视频表达</b><span>分镜规划、剪辑节奏、字幕与声音设计，用影像还原手艺的质感与温度。</span></div>
+    <div class="value reveal reveal-d3"><div class="v-num">Ⅳ</div><b>数字交互</b><span>分类检索、分版套印、配色实验与知识问答，把观看转化为参与和记忆。</span></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <div class="foot-brand"><span class="seal">杨</span><span>云上杨柳青<small>DIGITAL CULTURE EXPERIENCE</small></span></div>
+      <p style="margin-top:20px">一座云上的年画展厅。<br>以数字设计致敬木版套印与手工彩绘的百年匠心，<br>让一纸吉祥，抵达更多人的新年。</p>
+    </div>
+    <div>
+      <h4>展厅导览</h4>
+      <a href="#story">文化溯源 · 历史脉络</a>
+      <a href="#gallery">数字图鉴 · 主题作品</a>
+      <a href="#craft">制作工艺 · 五道工序</a>
+      <a href="#studio">套色工坊 · 分版套印</a>
+      <a href="#film">影像展厅 · 分镜企划</a>
+      <a href="#experience">互动体验 · 配色与问答</a>
+    </div>
+    <div>
+      <h4>展陈说明</h4>
+      <p>本站为数字展厅概念原型，用于非遗数字传播设计探索。图鉴影像均来自 Wikimedia Commons 发布的公共领域 / CC BY-SA 4.0 资源，原作馆藏信息与原始文件链接见各作品详情；首屏与互动区插画为原创概念示意。正式展陈前请再次复核各文件页的授权状态。</p>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>云上杨柳青 · 木版年画数字文化展厅</span>
+    <span>一纸千年 · 刻印新生 ｜ DESIGNED FOR HERITAGE</span>
+  </div>
+</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modalbox">
+  <button class="close" id="closeModal" aria-label="关闭">×</button>
+  <div class="modalart" id="modalArt"></div>
+  <div class="modaltext">
+    <div class="kicker">DIGITAL COLLECTION</div>
+    <h2 id="modalTitle"></h2>
+    <div class="sealtext" id="modalTag"></div>
+    <p id="modalDesc"></p>
+    <p id="modalExtra" style="font-size:12px;color:var(--muted)"></p>
+    <p class="note">说明：本卡片影像为真实馆藏作品，经 Wikimedia Commons 公开发布，授权与出处见上方链接；站内部分互动插画仍为原创概念示意。</p>
+  </div>
+</div></div>
+
+<button id="toTop" aria-label="返回顶部">↑</button>
+
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- Loader ---------- */
+window.addEventListener("load",()=>setTimeout(()=>$("#loader").classList.add("done"),reduced?100:1400));
+setTimeout(()=>$("#loader").classList.add("done"),3500);
+
+/* ---------- Progress / Nav / ToTop ---------- */
+const nav=$("#nav"),toTop=$("#toTop");
+function onScroll(){
+  const h=document.documentElement;
+  const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+  $("#progress").style.width=(p*100)+"%";
+  nav.classList.toggle("scrolled",h.scrollTop>30);
+  toTop.classList.toggle("show",h.scrollTop>700);
+}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+toTop.onclick=()=>scrollTo({top:0,behavior:reduced?"auto":"smooth"});
+$("#menu").onclick=()=>$("#links").classList.toggle("open");
+$$("#links a").forEach(a=>a.onclick=()=>$("#links").classList.remove("open"));
+
+/* Active section highlight */
+const secIds=["story","gallery","craft","studio","film","experience"];
+const navMap={};$$("#links a").forEach(a=>{const id=a.getAttribute("href").slice(1);if(secIds.includes(id)&&!navMap[id])navMap[id]=a});
+const secIO=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){Object.values(navMap).forEach(a=>a.classList.remove("active"));
+    const a=navMap[e.target.id];if(a)a.classList.add("active");}
+}),{rootMargin:"-40% 0px -55% 0px"});
+secIds.forEach(id=>{const el=document.getElementById(id);if(el)secIO.observe(el)});
+
+/* ---------- Reveal ---------- */
+let revealIO;
+function observe(){
+  if(reduced){$$(".reveal").forEach(e=>e.classList.add("visible"));return}
+  revealIO=revealIO||new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add("visible");revealIO.unobserve(e.target)}
+  }),{threshold:.08});
+  $$(".reveal:not(.visible)").forEach(e=>revealIO.observe(e));
+}
+
+/* ---------- Marquee (seamless) ---------- */
+const mq=$("#marquee");mq.innerHTML+=mq.innerHTML;
+
+/* ---------- Hero dust particles ---------- */
+(function(){
+  if(reduced)return;
+  const cv=$("#dust"),ctx=cv.getContext("2d");let W,H,parts=[];
+  function resize(){
+    const r=cv.parentElement.getBoundingClientRect();
+    W=cv.width=r.width*devicePixelRatio;H=cv.height=r.height*devicePixelRatio;
+  }
+  resize();addEventListener("resize",resize);
+  for(let i=0;i<46;i++)parts.push({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.6,
+    vy:Math.random()*.00035+.00008,vx:(Math.random()-.5)*.0002,ph:Math.random()*Math.PI*2});
+  (function tick(t){
+    ctx.clearRect(0,0,W,H);
+    parts.forEach(p=>{
+      p.y-=p.vy;p.x+=p.vx;if(p.y<-.02){p.y=1.02;p.x=Math.random()}
+      const a=.25+Math.sin(t/900+p.ph)*.2;
+      ctx.beginPath();ctx.arc(p.x*W,p.y*H,p.r*devicePixelRatio,0,7);
+      ctx.fillStyle=`rgba(176,138,76,${Math.max(a,.05)})`;ctx.fill();
+    });
+    requestAnimationFrame(tick);
+  })(0);
+})();
+
+/* ---------- Hero parallax ---------- */
+(function(){
+  if(reduced)return;
+  const frame=$("#artFrame"),hero=$(".hero");
+  hero.addEventListener("mousemove",e=>{
+    const r=hero.getBoundingClientRect();
+    const dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;
+    frame.style.transform=`rotate(1.6deg) translate(${dx*14}px,${dy*12}px)`;
+  });
+  hero.addEventListener("mouseleave",()=>frame.style.transform="rotate(1.6deg)");
+})();
+
+/* ---------- Counters ---------- */
+const cntIO=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;cntIO.unobserve(e.target);
+  const el=e.target,to=+el.dataset.to,t0=performance.now(),dur=reduced?1:1600;
+  (function step(t){
+    const k=Math.min((t-t0)/dur,1),v=Math.round(to*(1-Math.pow(1-k,3)));
+    el.textContent=v;if(k<1)requestAnimationFrame(step);
+  })(t0);
+}),{threshold:.5});
+$$(".count").forEach(el=>cntIO.observe(el));
+
+/* ---------- Gallery ---------- */
+function art(kind,c,title){
+  const head=`<svg viewBox="0 0 240 280" xmlns="http://www.w3.org/2000/svg"><rect width="240" height="280" fill="#efdfba"/><rect x="10" y="10" width="220" height="260" fill="none" stroke="#b08a4c" stroke-width="1.4"/><rect x="16" y="16" width="208" height="248" fill="none" stroke="#b08a4c" stroke-width=".6"/>`;
+  const foot=`<text x="120" y="254" text-anchor="middle" font-size="13" fill="#7c4a2c" font-family="'Ma Shan Zheng',serif" letter-spacing="5">${title}</text></svg>`;
+  const wave=`<g fill="none" stroke="#4f7460" stroke-width="2.4" stroke-linecap="round" opacity=".8"><path d="M40 232 q12 -9 24 0 q12 9 24 0 M100 232 q12 -9 24 0 q12 9 24 0 M160 232 q12 -9 24 0 q12 9 24 0"/></g>`;
+  let g="";
+  if(kind==="doll")g=`
+    <circle cx="120" cy="102" r="44" fill="#f0c99a" stroke="#7c4a2c" stroke-width="2.6"/>
+    <path d="M78 96 Q70 44 120 42 Q170 44 162 96 Q146 66 120 70 Q94 66 78 96Z" fill="#2b241f"/>
+    <circle cx="80" cy="50" r="12" fill="#2b241f"/><circle cx="160" cy="50" r="12" fill="#2b241f"/>
+    <path d="M80 52 q-10 16 4 22 M160 52 q10 16 -4 22" fill="none" stroke="#9c2f26" stroke-width="4"/>
+    <path d="M98 100 q8 -7 16 0 M128 100 q8 -7 16 0" fill="none" stroke="#2b241f" stroke-width="3.2" stroke-linecap="round"/>
+    <ellipse cx="96" cy="120" rx="10" ry="7" fill="#d9704f" opacity=".55"/><ellipse cx="144" cy="120" rx="10" ry="7" fill="#d9704f" opacity=".55"/>
+    <path d="M110 124 q10 12 20 0" fill="none" stroke="#9c2f26" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M70 206 Q64 152 120 148 Q176 152 170 206 Q120 228 70 206Z" fill="${c}" stroke="#6e2b20" stroke-width="2.6"/>
+    <path d="M120 150 L86 168 M120 150 L154 168" stroke="#d9a83f" stroke-width="4" fill="none"/>
+    <circle cx="120" cy="186" r="11" fill="none" stroke="#d9a83f" stroke-width="2.4"/>
+    <path d="M114 186 q6 -9 12 0 q-6 9 -12 0Z" fill="#d9a83f"/>
+    <path d="M74 166 Q44 172 58 198 M166 166 Q196 172 182 198" fill="#f0c99a" stroke="#7c4a2c" stroke-width="2.4"/>${wave}`;
+  else if(kind==="fish")g=`
+    <path d="M120 66 Q104 38 120 22 Q136 38 120 66Z" fill="#c4533f" stroke="#7c4a2c" stroke-width="2"/>
+    <path d="M120 66 Q92 58 82 36 Q110 40 120 66Z M120 66 Q148 58 158 36 Q130 40 120 66Z" fill="#d9704f" stroke="#7c4a2c" stroke-width="2"/>
+    <g stroke="#6e2b20" stroke-width="2.6" stroke-linejoin="round">
+      <path d="M60 190 Q36 152 66 118 Q100 84 132 104 Q158 122 146 158 Q130 200 90 202 Q70 202 60 190Z" fill="${c}"/>
+      <path d="M60 190 Q36 200 34 176 Q32 156 52 152 Q44 170 58 176" fill="${c}"/>
+    </g>
+    <g stroke="#8a5a1e" stroke-width="2.2" stroke-linejoin="round">
+      <path d="M158 96 Q176 66 202 70 Q222 76 214 100 Q204 122 178 116 Q160 112 158 96Z" fill="#d9a83f"/>
+      <path d="M214 100 Q230 106 232 92 Q234 80 220 78 Q226 90 216 92" fill="#d9a83f"/>
+    </g>
+    <circle cx="172" cy="90" r="5.4" fill="#f3e3c2" stroke="#8a5a1e" stroke-width="1.8"/>
+    <circle cx="172" cy="90" r="2.4" fill="#2b241f"/>
+    <path d="M188 92 q7 6 14 0 M182 104 q7 6 14 0" fill="none" stroke="#f0d59d" stroke-width="1.6"/>
+    <circle cx="120" cy="126" r="10" fill="#f3e3c2" stroke="#6e2b20" stroke-width="2.4"/><circle cx="121" cy="126" r="4.6" fill="#2b241f"/>
+    <g fill="none" stroke="#f0d59d" stroke-width="2"><path d="M74 140 q12 11 24 0 M86 162 q12 11 24 0 M70 118 q12 11 24 0 M104 144 q12 11 24 0"/></g>
+    <path d="M170 110 Q200 130 188 168 Q178 198 146 200" fill="none" stroke="#4f7460" stroke-width="3"/>
+    <path d="M186 84 Q206 60 224 76 Q208 96 186 84Z" fill="#4f7460" stroke="#33503f" stroke-width="2"/>${wave}`;
+  else if(kind==="flower")g=`
+    <g stroke="#7c2a20" stroke-width="2" stroke-linejoin="round">
+      <path d="M120 128 Q84 116 76 80 Q112 82 120 128Z" fill="${c}" opacity=".75"/>
+      <path d="M120 128 Q156 116 164 80 Q128 82 120 128Z" fill="${c}" opacity=".75"/>
+      <path d="M120 128 Q98 92 120 52 Q142 92 120 128Z" fill="${c}"/>
+      <path d="M120 128 Q72 140 52 112 Q96 98 120 128Z" fill="${c}" opacity=".85"/>
+      <path d="M120 128 Q168 140 188 112 Q144 98 120 128Z" fill="${c}" opacity=".85"/>
+      <path d="M120 128 Q90 152 64 146 Q84 118 120 128Z" fill="${c}" opacity=".6"/>
+      <path d="M120 128 Q150 152 176 146 Q156 118 120 128Z" fill="${c}" opacity=".6"/>
+    </g>
+    <circle cx="120" cy="122" r="12" fill="#d9a83f" stroke="#8a5a1e" stroke-width="2"/>
+    <g fill="#8a5a1e"><circle cx="116" cy="119" r="1.6"/><circle cx="124" cy="119" r="1.6"/><circle cx="120" cy="126" r="1.6"/></g>
+    <path d="M120 140 L120 216" stroke="#33503f" stroke-width="3.4"/>
+    <path d="M120 176 Q82 178 66 150 Q104 142 120 176Z" fill="#4f7460" stroke="#33503f" stroke-width="2.2"/>
+    <path d="M120 196 Q158 198 174 170 Q136 162 120 196Z" fill="#4f7460" stroke="#33503f" stroke-width="2.2"/>
+    <path d="M66 220 h108 l-10 16 h-88Z" fill="#b08a4c" stroke="#7c4a2c" stroke-width="2"/>
+    <g fill="#d9a83f"><circle cx="52" cy="52" r="4"/><circle cx="188" cy="52" r="4"/></g>`;
+  else if(kind==="grain")g=`
+    <path d="M64 224 Q56 130 84 66 M176 224 Q184 130 156 66 M120 214 L120 52" fill="none" stroke="#4f7460" stroke-width="3.4"/>
+    <g fill="#d9a83f" stroke="#8a5a1e" stroke-width="1.4">
+      <ellipse cx="84" cy="66" rx="7" ry="13" transform="rotate(18 84 66)"/>
+      <ellipse cx="74" cy="92" rx="7" ry="12" transform="rotate(24 74 92)"/>
+      <ellipse cx="92" cy="96" rx="7" ry="12" transform="rotate(-6 92 96)"/>
+      <ellipse cx="68" cy="120" rx="7" ry="12" transform="rotate(28 68 120)"/>
+      <ellipse cx="156" cy="66" rx="7" ry="13" transform="rotate(-18 156 66)"/>
+      <ellipse cx="166" cy="92" rx="7" ry="12" transform="rotate(-24 166 92)"/>
+      <ellipse cx="148" cy="96" rx="7" ry="12" transform="rotate(6 148 96)"/>
+      <ellipse cx="172" cy="120" rx="7" ry="12" transform="rotate(-28 172 120)"/>
+      <ellipse cx="120" cy="52" rx="7" ry="13"/>
+      <ellipse cx="110" cy="80" rx="7" ry="12" transform="rotate(14 110 80)"/>
+      <ellipse cx="130" cy="80" rx="7" ry="12" transform="rotate(-14 130 80)"/>
+    </g>
+    <path d="M76 150 h88 l-8 66 h-72Z" fill="${c}" stroke="#6e2b20" stroke-width="2.6"/>
+    <path d="M76 150 h88 M84 174 h72" stroke="#d9a83f" stroke-width="2.6"/>
+    <text x="120" y="204" text-anchor="middle" font-size="34" fill="#f0d59d" font-family="'Ma Shan Zheng',serif">丰</text>
+    <path d="M56 228 h128" stroke="#7c4a2c" stroke-width="3"/>`;
+  else if(kind==="door")g=`
+    <rect x="42" y="30" width="156" height="198" fill="none" stroke="#7c4a2c" stroke-width="3"/>
+    <rect x="50" y="38" width="140" height="182" fill="none" stroke="#b08a4c" stroke-width="1.2"/>
+    <circle cx="120" cy="86" r="26" fill="#f0c99a" stroke="#7c4a2c" stroke-width="2.6"/>
+    <path d="M94 76 Q92 52 120 50 Q148 52 146 76 L138 66 L120 70 L102 66Z" fill="${c}" stroke="#6e2b20" stroke-width="2.4"/>
+    <path d="M120 50 L120 34 M108 40 L132 40" stroke="#d9a83f" stroke-width="3.4"/>
+    <path d="M106 84 q5 -4 10 0 M124 84 q5 -4 10 0" fill="none" stroke="#2b241f" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M108 102 q12 8 24 0" fill="none" stroke="#2b241f" stroke-width="2.4"/>
+    <path d="M104 104 q-4 14 4 18 M136 104 q4 14 -4 18" fill="none" stroke="#2b241f" stroke-width="2.4"/>
+    <path d="M76 210 Q70 122 120 116 Q170 122 164 210Z" fill="${c}" stroke="#6e2b20" stroke-width="2.6"/>
+    <path d="M120 116 L92 136 L120 152 L148 136Z" fill="#d9a83f" stroke="#8a5a1e" stroke-width="2"/>
+    <path d="M82 168 h76 M82 178 h76" stroke="#d9a83f" stroke-width="3"/>
+    <path d="M76 136 Q52 146 58 184 M164 136 Q188 146 182 184" fill="${c}" stroke="#6e2b20" stroke-width="2.4"/>
+    <circle cx="120" cy="196" r="10" fill="none" stroke="#d9a83f" stroke-width="2.4"/>
+    <path d="M62 62 v28 M178 62 v28" stroke="#9c2f26" stroke-width="3.4"/>`;
+  else if(kind==="lantern")g=`
+    <path d="M120 30 v18 M84 44 Q120 30 156 44" stroke="#7c4a2c" stroke-width="3" fill="none"/>
+    <rect x="96" y="44" width="48" height="12" fill="#d9a83f" stroke="#8a5a1e" stroke-width="2"/>
+    <ellipse cx="120" cy="122" rx="62" ry="66" fill="${c}" stroke="#6e2b20" stroke-width="3"/>
+    <g fill="none" stroke="#f0d59d" stroke-width="2" opacity=".85">
+      <path d="M120 56 Q86 122 120 188 M120 56 Q154 122 120 188 M120 56 L120 188 M66 100 Q120 84 174 100 M62 140 Q120 158 178 140"/>
+    </g>
+    <rect x="96" y="182" width="48" height="12" fill="#d9a83f" stroke="#8a5a1e" stroke-width="2"/>
+    <path d="M120 194 v20" stroke="#8a5a1e" stroke-width="2.6"/>
+    <path d="M110 214 q-4 22 2 26 M120 214 v28 M130 214 q4 22 -2 26" stroke="#9c2f26" stroke-width="3.4" fill="none"/>
+    <circle cx="120" cy="122" r="17" fill="#f0d59d" opacity=".9"/>
+    <text x="120" y="130" text-anchor="middle" font-size="22" fill="#9c2f26" font-family="'Ma Shan Zheng',serif">福</text>
+    <path d="M40 76 q14 -22 34 -14 M196 66 q18 -6 24 12" fill="none" stroke="#4f7460" stroke-width="2.6"/>
+    <g fill="#d9704f"><circle cx="44" cy="72" r="4.4"/><circle cx="66" cy="60" r="4.4"/><circle cx="214" cy="80" r="4.4"/><circle cx="196" cy="62" r="4.4"/></g>`;
+  else if(kind==="home")g=`
+    <circle cx="172" cy="62" r="26" fill="#e9c98d" stroke="#b08a4c" stroke-width="2"/>
+    <circle cx="164" cy="56" r="4" fill="#d9b276"/><circle cx="180" cy="70" r="3" fill="#d9b276"/>
+    <path d="M40 118 L120 58 L200 118Z" fill="${c}" stroke="#6e2b20" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M120 58 L120 44 M104 52 h32" stroke="#6e2b20" stroke-width="3"/>
+    <rect x="58" y="118" width="124" height="96" fill="#f0e0bd" stroke="#7c4a2c" stroke-width="2.6"/>
+    <rect x="96" y="150" width="48" height="64" fill="${c}" stroke="#6e2b20" stroke-width="2.4"/>
+    <circle cx="136" cy="184" r="3" fill="#d9a83f"/>
+    <rect x="68" y="132" width="20" height="24" fill="#d9a83f" stroke="#8a5a1e" stroke-width="2"/>
+    <rect x="152" y="132" width="20" height="24" fill="#d9a83f" stroke="#8a5a1e" stroke-width="2"/>
+    <path d="M78 132 v24 M68 144 h20 M162 132 v24 M152 144 h20" stroke="#8a5a1e" stroke-width="1.4"/>
+    <path d="M40 214 h160" stroke="#7c4a2c" stroke-width="3"/>
+    <path d="M52 224 q17 -10 34 0 q17 10 34 0 q17 -10 34 0 q17 10 34 0" fill="none" stroke="#4f7460" stroke-width="2.4"/>
+    <g fill="#9c2f26"><circle cx="52" cy="72" r="4"/><circle cx="66" cy="58" r="4"/></g>`;
+  else if(kind==="opera")g=`
+    <g stroke="#6e2b20" stroke-width="2.4" stroke-linejoin="round">
+      <path d="M64 96 L40 44 L84 58Z" fill="${c}"/><path d="M176 96 L200 44 L156 58Z" fill="${c}"/>
+      <path d="M86 84 L78 30 L110 52Z" fill="#d9a83f"/><path d="M154 84 L162 30 L130 52Z" fill="#d9a83f"/>
+    </g>
+    <path d="M64 96 L58 158 M176 96 L182 158" stroke="#7c4a2c" stroke-width="3"/>
+    <circle cx="120" cy="112" r="40" fill="#f0e0bd" stroke="#7c4a2c" stroke-width="2.8"/>
+    <path d="M120 74 Q100 84 96 108 Q112 100 120 104 Q128 100 144 108 Q140 84 120 74Z" fill="${c}"/>
+    <path d="M96 118 q10 -12 20 -2 M124 116 q10 -10 20 2" fill="none" stroke="#2b241f" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M104 122 q6 5 12 0 M124 122 q6 5 12 0" fill="none" stroke="#2b241f" stroke-width="2.4"/>
+    <path d="M120 126 v10 M108 146 q12 8 24 0" fill="none" stroke="#9c2f26" stroke-width="3" stroke-linecap="round"/>
+    <path d="M72 216 Q68 156 120 152 Q172 156 168 216Z" fill="${c}" stroke="#6e2b20" stroke-width="2.8"/>
+    <path d="M120 152 L96 168 L120 182 L144 168Z" fill="#d9a83f" stroke="#8a5a1e" stroke-width="2"/>
+    <path d="M84 196 h72" stroke="#d9a83f" stroke-width="4"/>
+    <path d="M104 210 q16 -12 32 0" fill="none" stroke="#f0d59d" stroke-width="2.6"/>`;
+  return head+g+foot;
+}
+
+const works=[
+ {title:"莲年余利",cat:"吉祥寓意",kind:"fish",c:"#b64a34",era:"清代",museum:"杨柳青年画馆收藏",license:"公共领域 Public Domain",
+  img:"images/liannian-yuli.jpg",
+  remote:"https://upload.wikimedia.org/wikipedia/commons/6/65/%E6%9D%A8%E6%9F%B3%E9%9D%92%E5%B9%B4%E7%94%BB_%E8%8E%B2%E5%B9%B4%E4%BD%99%E5%88%A9_%E6%B8%85_%E6%9D%A8%E6%9F%B3%E9%9D%92%E5%B9%B4%E7%94%BB%E9%A6%86%E6%94%B6%E8%97%8F.jpg",
+  source:"https://commons.wikimedia.org/wiki/File:%E6%9D%A8%E6%9F%B3%E9%9D%92%E5%B9%B4%E7%94%BB_%E8%8E%B2%E5%B9%B4%E4%BD%99%E5%88%A9_%E6%B8%85_%E6%9D%A8%E6%9F%B3%E9%9D%92%E5%B9%B4%E7%94%BB%E9%A6%86%E6%94%B6%E8%97%8F.jpg",
+  desc:"胖娃怀抱大鲤鱼，身旁衬以莲花与莲蓬，画上自题「莲年余利」四字。「莲」谐「连」、「鱼」谐「余」，是杨柳青最具代表性的吉祥题材，娃娃开脸与晕染尽显「半印半绘」的神韵。",
+  extra:"展陈注：著录于《中国木版年画集成·杨柳青卷》（冯骥才主编，中华书局）。首页主视觉的概念插画即以此为灵感。"},
+ {title:"连生贵子",cat:"吉祥寓意",kind:"doll",c:"#9c2f26",era:"清康熙年间",museum:"中国美术馆藏",license:"公共领域 Public Domain",
+  img:"images/liansheng-guizi.jpg",
+  remote:"https://upload.wikimedia.org/wikipedia/commons/b/b4/%27Honourable_Offspring_after_Another%27._Yangliuqing_New_Year_Picture.jpg",
+  source:"https://commons.wikimedia.org/wiki/File:%27Honourable_Offspring_after_Another%27._Yangliuqing_New_Year_Picture.jpg",
+  desc:"婴戏题材的早期佳作，童子形象饱满天真，寄托子孙昌盛、家业绵延的祝愿。康熙时期的作品已可见杨柳青年画细腻明快的风格雏形。",
+  extra:"展陈注：原作 30.5 × 50 cm，英文题名 'Honourable Offspring after Another'，经 Wikimedia Commons 以公共领域发布。"},
+ {title:"福缘善庆",cat:"吉祥寓意",kind:"flower",c:"#9c2f26",era:"清代 · 高荫章作",museum:"经 Wikimedia Commons 公开",license:"公共领域 Public Domain",
+  img:"images/fuyuan-shanqing.jpg",
+  remote:"https://upload.wikimedia.org/wikipedia/commons/2/24/Gao_Yinzhang_-_The_blessing_of_the_good_and_the_joyfullness.jpg",
+  source:"https://commons.wikimedia.org/wiki/File:Gao_Yinzhang_-_The_blessing_of_the_good_and_the_joyfullness.jpg",
+  desc:"高荫章笔下的家庭生活小景：女主人安坐炕上，孩童绕膝嬉戏，侍女相伴在侧。日常起居中的温情，正是「福缘善庆」四字最朴素的注脚。",
+  extra:"展陈注：人物衣饰与开脸刻画精细，可见杨柳青年画「半印半绘」中手工彩绘的功力。"},
+ {title:"美人戏婴图",cat:"吉祥寓意",kind:"home",c:"#344d78",era:"清代样式 · 后世复制",museum:"版印笔绘纸本 · 窗旁画",license:"CC BY-SA 4.0",
+  img:"images/meiren-xiying.jpg",
+  remote:"https://upload.wikimedia.org/wikipedia/commons/b/b4/%E7%BE%8E%E4%BA%BA%E6%88%8F%E5%A9%B4%E5%9B%BE_20260421_142911.jpg",
+  source:"https://commons.wikimedia.org/wiki/File:%E7%BE%8E%E4%BA%BA%E6%88%8F%E5%A9%B4%E5%9B%BE_20260421_142911.jpg",
+  desc:"仕女与婴孩在窗前嬉戏，寓意家庭和乐、子孙安康。竖幅「窗旁画」是年画依居室空间而生的特殊形制，装饰与祝愿合而为一。",
+  extra:"展陈注：此件为清代样式的复制品，影像以 CC BY-SA 4.0 发布，摄影者信息见 Wikimedia Commons 文件页。"},
+ {title:"庆赏元宵",cat:"民俗生活",kind:"lantern",c:"#b64a34",era:"清代 · 高桐轩作",museum:"天津博物馆藏",license:"公共领域 Public Domain",
+  img:"images/qingshang-yuanxiao.jpg",
+  remote:"https://upload.wikimedia.org/wikipedia/commons/e/e7/%E6%9D%A8%E6%9F%B3%E9%9D%92%E5%B9%B4%E7%94%BB_%E5%BA%86%E8%B5%8F%E5%85%83%E5%AE%B5_%E6%B8%85%E4%BB%A3_%E9%AB%98%E6%A1%90%E8%BD%A9%E4%BD%9C_%E5%A4%A9%E6%B4%A5%E5%8D%9A%E7%89%A9%E9%A6%86%E8%97%8F.jpg",
+  source:"https://commons.wikimedia.org/wiki/File:%E6%9D%A8%E6%9F%B3%E9%9D%92%E5%B9%B4%E7%94%BB_%E5%BA%86%E8%B5%8F%E5%85%83%E5%AE%B5_%E6%B8%85%E4%BB%A3_%E9%AB%98%E6%A1%90%E8%BD%A9%E4%BD%9C_%E5%A4%A9%E6%B4%A5%E5%8D%9A%E7%89%A9%E9%A6%86%E8%97%8F.jpg",
+  desc:"高桐轩名作，描绘元宵佳节张灯结彩、阖家游乐的节庆场景。人物众多而秩序井然，灯彩、庭院与笑语欢声，构成一部图像化的年俗志。",
+  extra:"展陈注：著录于《中国木版年画集成·杨柳青卷》。高桐轩为清末杨柳青著名画师，以工笔细腻见长。"},
+ {title:"女子求学",cat:"民俗生活",kind:"door",c:"#6d3f68",era:"清末 · 齐健隆画店",museum:"《杨柳青卷》著录",license:"公共领域 Public Domain",
+  img:"images/nvzi-qiuxue.jpg",
+  remote:"https://upload.wikimedia.org/wikipedia/commons/2/26/%E6%9D%A8%E6%9F%B3%E9%9D%92%E5%B9%B4%E7%94%BB_%E3%80%8A%E5%A5%B3%E5%AD%90%E6%B1%82%E5%AD%A6%E3%80%8B_%E6%B8%85%E6%9C%AB_%E9%BD%90%E5%81%A5%E9%9A%86%E7%94%BB%E5%BA%97.jpg",
+  source:"https://commons.wikimedia.org/wiki/File:%E6%9D%A8%E6%9F%B3%E9%9D%92%E5%B9%B4%E7%94%BB_%E3%80%8A%E5%A5%B3%E5%AD%90%E6%B1%82%E5%AD%A6%E3%80%8B_%E6%B8%85%E6%9C%AB_%E9%BD%90%E5%81%A5%E9%9A%86%E7%94%BB%E5%BA%97.jpg",
+  desc:"清末齐健隆画店作品，描画女子入学求知的新气象。年画不只记录旧俗，也回应时代——近代女子教育兴起的社会新风，就这样被刻进木版、印入千家万户。",
+  extra:"展陈注：属杨柳青「改良年画」脉络，题材从祈福纳吉扩展到启蒙与新知，是研究近代社会变迁的图像史料。"},
+ {title:"高跷图 · 线稿",cat:"民俗生活",kind:"grain",c:"#315e50",era:"清代",museum:"天津博物馆藏",license:"公共领域 Public Domain",
+  img:"images/gaoqiao-xiangao.jpg",
+  remote:"https://upload.wikimedia.org/wikipedia/commons/a/a1/%E6%9D%A8%E6%9F%B3%E9%9D%92%E5%B9%B4%E7%94%BB_%E3%80%8A%E9%AB%98%E8%B7%B7%E5%9B%BE%E3%80%8B%E7%BA%BF%E7%A8%BF_%E6%B8%85%E4%BB%A3_%E5%A4%A9%E6%B4%A5%E5%8D%9A%E7%89%A9%E9%A6%86%E8%97%8F.jpg",
+  source:"https://commons.wikimedia.org/wiki/File:%E6%9D%A8%E6%9F%B3%E9%9D%92%E5%B9%B4%E7%94%BB_%E3%80%8A%E9%AB%98%E8%B7%B7%E5%9B%BE%E3%80%8B%E7%BA%BF%E7%A8%BF_%E6%B8%85%E4%BB%A3_%E5%A4%A9%E6%B4%A5%E5%8D%9A%E7%89%A9%E9%A6%86%E8%97%8F.jpg",
+  desc:"一幅尚未设色的年画线稿：踩高跷的民间艺人姿态各异，全靠墨线撑起画面的结构与节奏。它是理解「绘稿—刻版」关系最直观的实物样本。",
+  extra:"展陈注：可与本站「制作工艺」「套色工坊」对照观看——所有绚丽的色彩，都从这样一张墨线稿开始。"},
+ {title:"忠义堂",cat:"故事人物",kind:"opera",c:"#9c2f26",era:"清代",museum:"杨柳青木版年画",license:"公共领域 Public Domain",
+  img:"images/zhongyitang.jpg",
+  remote:"https://upload.wikimedia.org/wikipedia/commons/7/7d/%E4%B8%AD%E5%9C%8B%E6%A5%8A%E6%9F%B3%E9%9D%92%E6%9C%A8%E7%89%88%E5%B9%B4%E7%95%AB_%E5%BF%A0%E4%B9%89%E5%A0%82_%282%29.jpg",
+  source:"https://commons.wikimedia.org/wiki/File:%E4%B8%AD%E5%9C%8B%E6%A5%8A%E6%9F%B3%E9%9D%92%E6%9C%A8%E7%89%88%E5%B9%B4%E7%95%AB_%E5%BF%A0%E4%B9%89%E5%A0%82_(2).jpg",
+  desc:"取材《水浒传》梁山忠义堂，群像构图气势饱满。戏文故事类年画把说唱与戏曲搬上墙面，一幅画就是一出可供全家讲述的大戏。",
+  extra:"展陈注：人物关系繁复而主次分明，体现民间画师处理群像叙事的高超能力。"},
+ {title:"竹林七贤",cat:"故事人物",kind:"door",c:"#9c2f26",era:"清代 · 齐健隆画店",museum:"天津博物馆藏",license:"公共领域 Public Domain",
+  img:"images/zhulin-qixian.jpg",
+  remote:"https://upload.wikimedia.org/wikipedia/commons/0/0c/%E7%AB%B9%E6%9E%97%E4%B8%83%E8%B4%A4_%E6%B8%85%E4%BB%A3_%E9%BD%90%E5%81%A5%E9%9A%86%E7%94%BB%E5%BA%97_%E5%A4%A9%E6%B4%A5%E5%8D%9A%E7%89%A9%E9%A6%86%E8%97%8F.jpg",
+  source:"https://commons.wikimedia.org/wiki/File:%E7%AB%B9%E6%9E%97%E4%B8%83%E8%B4%A4_%E6%B8%85%E4%BB%A3_%E9%BD%90%E5%81%A5%E9%9A%86%E7%94%BB%E5%BA%97_%E5%A4%A9%E6%B4%A5%E5%8D%9A%E7%89%A9%E9%A6%86%E8%97%8F.jpg",
+  desc:"魏晋名士嵇康、阮籍等七人雅集竹林，是文人画的经典题材，也被民间年画广泛吸收。雅俗之间，可见杨柳青毗邻京城、交融南北的文化气质。",
+  extra:"展陈注：清代齐健隆画店出品，天津博物馆藏，著录于《中国木版年画集成·杨柳青卷》。"}
+];
+const grid=$("#galleryGrid");let filter="all";
+/* 真实馆藏图片：本地优先 → 远程原图 → 原创概念插画兜底 */
+window.imgFallback=function(el){
+  if(!el.dataset.tried&&el.dataset.remote){el.dataset.tried="1";el.src=el.dataset.remote;return}
+  const badge=el.parentElement.querySelector(".badge");if(badge)badge.remove();
+  el.remove();
+};
+function workImg(w,cls){
+  return `<span class="badge">馆藏影像</span><img class="${cls||""}" src="${w.img}" data-remote="${w.remote}"
+    alt="杨柳青年画《${w.title}》真实馆藏影像" loading="lazy" decoding="async" onerror="imgFallback(this)">`;
+}
+function render(){
+  const q=$("#search").value.trim();
+  const list=works.filter(w=>(filter==="all"||w.cat===filter)&&(!q||(w.title+w.cat+w.desc+w.era+w.museum).includes(q)));
+  grid.innerHTML=list.length?list.map(w=>`<article class="work reveal" data-title="${w.title}" tabindex="0" role="button" aria-label="查看${w.title}">
+    <div class="workart">${art(w.kind,w.c,w.title)}${workImg(w)}</div>
+    <div class="workmeta"><small>${w.cat} · ${w.era}</small><h3>${w.title}</h3><p>${w.desc.slice(0,42)}…</p>
+    <span class="tag">查看馆藏详情 ↗</span></div></article>`).join("")
+    :`<div class="empty">未找到相关主题 · 换个关键词试试</div>`;
+  grid.querySelectorAll(".work").forEach(el=>{
+    const open=()=>openWork(works.find(w=>w.title===el.dataset.title));
+    el.onclick=open;
+    el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}};
+  });
+  observe();
+}
+function openWork(w){
+  $("#modalArt").innerHTML=art(w.kind,w.c,w.title)+workImg(w);
+  $("#modalTitle").textContent=w.title;
+  $("#modalTag").textContent=w.cat;
+  $("#modalDesc").textContent=w.desc;
+  $("#modalExtra").innerHTML=`<span class="museum-line">${w.era} ｜ ${w.museum}</span>${w.extra}<br>
+    <span style="color:var(--jade)">影像授权：${w.license} ｜ 影像来源：Wikimedia Commons</span><br>
+    <a class="src-link" href="${w.source}" target="_blank" rel="noopener">查看原始馆藏影像与出处 ↗</a>`;
+  $("#modal").classList.add("show");document.body.style.overflow="hidden";
+}
+function closeModal(){$("#modal").classList.remove("show");document.body.style.overflow=""}
+$$(".chip").forEach(b=>b.onclick=()=>{
+  $$(".chip").forEach(x=>x.classList.remove("active"));b.classList.add("active");
+  filter=b.dataset.filter;render();
+});
+$("#search").oninput=render;
+$("#closeModal").onclick=closeModal;
+$("#modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
+addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+render();
+
+/* ---------- Craft process ---------- */
+const steps=[
+ {num:"壹",name:"画稿设计",short:"构思构图、人物与纹样。",detail:"<b>绘 · 画稿</b><br>画师先确定主题、人物关系与画面布局，再绘制线稿。画稿既要清晰易刻，也要兼顾民间审美与吉祥寓意——一幅好稿，讲究「画中要有戏，百看才不腻」。"},
+ {num:"贰",name:"刻制木版",short:"将画稿转化为版面线条。",detail:"<b>刻 · 木版</b><br>刻工以梨木为版，依据画稿雕刻线条与层次。刀法讲究稳、准、匀，线条的粗细转折直接影响印制的清晰度与表现力，是年画「骨法」的来源。"},
+ {num:"叁",name:"套版印制",short:"分色制版，依次套印。",detail:"<b>印 · 套色</b><br>一色一版，先印墨线版，再依红、绿、黄等色版逐一套印。套印需精准对版，控制纸张湿度、颜料浓淡与压力均匀——本站「套色工坊」即是对这一环节的数字模拟。"},
+ {num:"肆",name:"手工彩绘",short:"开脸晕染，补色润饰。",detail:"<b>绘 · 彩绘</b><br>在版印基础上进行手工彩绘：为人物「开脸」、晕染胭脂、描金勾边。手绘赋予每幅画细微差异，也使杨柳青年画区别于纯套印版画，形成「半印半绘」的独特面貌。"},
+ {num:"伍",name:"装裱成品",short:"整理装裱，张贴传家。",detail:"<b>裱 · 成品</b><br>成画经整理、托裱后方为成品。腊月里揭下旧画、贴上新画，年画由此进入千家万户的岁时生活，完成从手艺到民俗的最后一环。"}
+];
+const proc=$("#process");
+proc.innerHTML=steps.map((s,i)=>`<button class="step${i===0?" active":""}" data-step="${i}">
+  <div class="num">${s.num}</div><h3>${s.name}</h3><p>${s.short}</p></button>`).join("");
+$("#processDetail").innerHTML=steps[0].detail;
+proc.querySelectorAll(".step").forEach(s=>s.onclick=()=>{
+  proc.querySelectorAll(".step").forEach(x=>x.classList.remove("active"));
+  s.classList.add("active");
+  const d=$("#processDetail");d.style.opacity=0;
+  setTimeout(()=>{d.innerHTML=steps[+s.dataset.step].detail;d.style.opacity=1},180);
+});
+
+/* ---------- Print studio ---------- */
+const plates=$$(".plate");let printTimers=[];
+function setPlate(btn,on){
+  btn.classList.toggle("on",on);
+  document.getElementById(btn.dataset.layer).setAttribute("opacity",on?1:0);
+  btn.querySelector(".state").textContent=on?"已上版":"未上版";
+}
+plates.forEach(b=>b.onclick=()=>setPlate(b,!b.classList.contains("on")));
+function resetPrint(){printTimers.forEach(clearTimeout);printTimers=[];
+  plates.forEach(b=>setPlate(b,b.dataset.layer==="layerInk"));
+  $("#autoPrint").disabled=false;$("#autoPrint").textContent="依次套印 ▶";}
+$("#resetPrint").onclick=resetPrint;
+$("#autoPrint").onclick=()=>{
+  resetPrint();$("#autoPrint").disabled=true;$("#autoPrint").textContent="套印中…";
+  plates.forEach(b=>setPlate(b,false));
+  ["layerInk","layerRed","layerGreen","layerYellow"].forEach((id,i)=>{
+    printTimers.push(setTimeout(()=>{
+      setPlate(plates.find(b=>b.dataset.layer===id),true);
+      if(i===3){$("#autoPrint").disabled=false;$("#autoPrint").textContent="再印一次 ↻"}
+    },500+i*900));
+  });
+};
+
+/* ---------- Colour lab ---------- */
+const colorDescs={
+ "朱砂红":"朱砂为年画正色，热烈而不燥，多用于人物服饰与主体纹样，寓意红火吉祥。",
+ "黛绿":"黛绿沉静含蓄，常与朱红并置形成经典对比，象征草木生机与岁岁长青。",
+ "藤黄":"藤黄明亮温暖，近似金箔之色，多用于点缀与高光，寓意富贵盈门。",
+ "靛蓝":"靛蓝深邃雅致，来自传统植物染色的色彩记忆，为画面添一分书卷气。",
+ "紫檀":"紫檀华贵内敛，常见于神话题材与仕女服饰，传递庄重而神秘的气质。"
+};
+$$("#swatches .swatch").forEach(b=>b.onclick=()=>{
+  $$("#swatches .swatch").forEach(x=>x.classList.remove("active"));b.classList.add("active");
+  $("#dollDress").setAttribute("fill",b.dataset.color);
+  $("#colorName").textContent=b.dataset.name;
+  $("#colorDesc").textContent=colorDescs[b.dataset.name];
+});
+
+/* ---------- Quiz ---------- */
+const questions=[
+ {q:"杨柳青木版年画产于哪里？",a:["天津杨柳青镇","苏州桃花坞","潍坊杨家埠","开封朱仙镇"],correct:0,
+  why:"杨柳青镇位于天津西郊，依京杭大运河而兴；桃花坞、杨家埠、朱仙镇也是著名年画产地。"},
+ {q:"杨柳青年画最典型的工艺特征是什么？",a:["摄影与喷绘","木版套印与手工彩绘相结合","石刻拓印","剪纸拼贴"],correct:1,
+  why:"「半印半绘」是其标志：木版套印定型，手工开脸、晕染赋予神韵。"},
+ {q:"「家家会点染，户户善丹青」形容的是哪个时期的盛况？",a:["宋代初期","明代末年","清代中期","民国时期"],correct:2,
+  why:"清代乾隆、嘉庆年间，杨柳青年画进入鼎盛，画店林立，远销南北。"},
+ {q:"杨柳青木版年画于何时列入第一批国家级非物质文化遗产名录？",a:["1996 年","2001 年","2006 年","2011 年"],correct:2,
+  why:"2006 年列入第一批国家级非遗名录，进入系统性保护阶段。"},
+ {q:"「莲年有余」类年画中，「莲」与「鱼」分别谐音什么？",a:["连、余","年、利","莲、鱼","和、合"],correct:0,
+  why:"「莲」谐「连」、「鱼」谐「余」。本站图鉴的清代《莲年余利》实物上便自题「莲年余利」四字。"}
+];
+let qi=0,score=0,answered=false;
+function quizBar(){$$("#quizProgress i").forEach((el,i)=>el.classList.toggle("done",i<qi))}
+$("#startQuiz").onclick=()=>{qi=0;score=0;showQ()};
+function showQ(){
+  answered=false;quizBar();
+  const area=$("#quizArea"),btn=$("#startQuiz");
+  btn.style.display="none";
+  if(qi>=questions.length){
+    const grade=score===5?"年画知音":score>=3?"识画之人":"观画新友";
+    const msg=score===5?"五题全对，你已读懂年画里的吉祥密码。":score>=3?"已得门径，不妨回到图鉴与套色工坊再细细看一遍。":"初见年画，正好从头游历这座云上展厅。";
+    area.innerHTML=`<div class="quiz-final"><span style="letter-spacing:.2em;font-size:12px">作答完成 · 得分 ${score} / ${questions.length}</span>
+      <span class="grade">${grade}</span><p>${msg}</p></div>`;
+    btn.style.display="";btn.textContent="再测一次 ↻";
+    qi=0;quizBar();$$("#quizProgress i").forEach(el=>el.classList.add("done"));
+    return;
+  }
+  const q=questions[qi];
+  area.innerHTML=`<div style="font-weight:700;margin-bottom:12px;line-height:1.9">第 ${qi+1} / ${questions.length} 题　${q.q}</div>
+    <div class="quiz-options">${q.a.map((a,i)=>`<button data-i="${i}">${String.fromCharCode(65+i)}. ${a}</button>`).join("")}</div>
+    <div class="quiz-result" id="quizResult"></div>`;
+  area.querySelectorAll(".quiz-options button").forEach(b=>b.onclick=()=>{
+    if(answered)return;answered=true;
+    const ok=+b.dataset.i===q.correct;if(ok)score++;
+    area.querySelectorAll(".quiz-options button").forEach(x=>{
+      x.disabled=true;
+      if(+x.dataset.i===q.correct)x.classList.add("right");
+      else if(x===b)x.classList.add("wrong");
+    });
+    $("#quizResult").textContent=(ok?"回答正确。":"再了解一下：")+q.why;
+    qi++;quizBar();
+    setTimeout(showQ,1700);
+  });
+}
+
+/* ---------- Video ---------- */
+$("#videoPlay").onclick=()=>{
+  const f=$("#videoFile");
+  if(!f.files.length){alert("请先点击下方「选择本地视频预览」，选择剪映导出的视频文件。");return}
+  playFile(f.files[0]);
+};
+$("#videoFile").onchange=e=>{if(e.target.files[0])playFile(e.target.files[0])};
+function playFile(file){
+  const url=URL.createObjectURL(file);
+  $("#videoBox").innerHTML=`<video controls autoplay playsinline style="width:100%;height:100%;object-fit:contain;background:#000" src="${url}"></video>`;
+}
+
+observe();
+})();
+</script>
+</body>
+</html>
